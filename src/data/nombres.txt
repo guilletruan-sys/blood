@@ -1,0 +1,684 @@
+bodyweight-squat|Sentadilla sin peso
+barbell-squat|Sentadilla con barra
+pause-squat|Sentadilla con pausa
+front-squat|Sentadilla frontal
+barbell-banded-back-squat|Sentadilla con barra y gomas
+barbell-box-squats|Sentadilla al cajón con barra
+bodyweight-box-squat|Sentadilla al cajón sin peso
+barbell-hack-squat|Sentadilla hack con barra
+barbell-thruster|Thruster con barra
+belt-squat|Sentadilla con cinturón
+bodyweight-squat-to-stand|Sentadilla con agarre de puntas
+dumbbell-squat|Sentadilla con mancuernas
+dumbbell-sumo-squat|Sentadilla sumo con mancuerna
+dumbbell-front-squat|Sentadilla frontal con mancuernas
+dumbbell-front-squat-tempo|Sentadilla frontal con mancuernas (lenta)
+heel-elevated-dumbbell-front-squat|Sentadilla frontal con mancuernas y talones elevados
+dumbbell-goblet-squat|Sentadilla goblet con mancuerna
+kettlebell-goblet-squat|Sentadilla goblet con kettlebell
+goblet-squat-prying-hold|Sentadilla goblet mantenida abajo
+prying-goblet-squat|Sentadilla goblet con balanceo
+dumbbell-overhead-squat|Sentadilla overhead con mancuernas
+kettlebell-thruster|Thruster con kettlebell
+dumbbell-thruster|Thruster con mancuernas
+band-squat|Sentadilla con goma
+zercher-squat|Sentadilla Zercher
+smith-machine-squat|Sentadilla en multipower
+smith-machine-front-squat|Sentadilla frontal en multipower
+squat-to-calf-raise|Sentadilla con elevación de talones
+wall-sit|Sentadilla isométrica en pared
+alternating-barbell-forward-lunges|Zancadas alternas con barra
+forward-lunge|Zancada al frente
+dumbbell-alternating-forward-lunge|Zancadas alternas con mancuernas
+dumbbell-goblet-forward-lunge|Zancada goblet al frente
+plate-forward-lunge|Zancada al frente con disco
+barbell-reverse-lunge|Zancada atrás con barra
+bodyweight-reverse-lunge|Zancada atrás sin peso
+bodyweight-alternating-reverse-lunges|Zancadas atrás alternas sin peso
+dumbbell-reverse-lunge|Zancada atrás con mancuernas
+dumbbell-goblet-reverse-lunge|Zancada goblet atrás
+bodyweight-deficit-reverse-lunge|Zancada atrás en déficit
+dumbbell-goblet-alternating-curtsy-lunge|Zancada cruzada alterna con mancuerna
+kettlebell-alternating-curtsy-lunge|Zancada cruzada alterna con kettlebell
+walking-lunge|Zancadas caminando
+barbell-walking-lunge|Zancadas caminando con barra
+dumbbell-walking-lunges|Zancadas caminando con mancuernas
+kettlebell-walking-lunges|Zancadas caminando con kettlebells
+walking-lunge-with-twist|Zancadas caminando con giro
+barbell-split-squat|Sentadilla dividida con barra
+dumbbell-goblet-split-squat|Sentadilla dividida goblet
+split-squat-isometric-hold|Sentadilla dividida isométrica
+front-foot-elevated-split-squat|Sentadilla dividida con pie delantero elevado
+barbell-bulgarian-split-squat|Sentadilla búlgara con barra
+bulgarian-split-squat|Sentadilla búlgara sin peso
+dumbbell-bulgarian-split-squat|Sentadilla búlgara con mancuernas
+dumbbell-goblet-bulgarian-split-squat|Sentadilla búlgara goblet
+kettlebell-assisted-bulgarian-split-squat|Sentadilla búlgara asistida con kettlebell
+smith-machine-bulgarian-split-squat|Sentadilla búlgara en multipower
+bodyweight-step-up|Subida al cajón sin peso
+dumbbell-step-up-low|Subida a cajón bajo con mancuernas
+dumbbell-step-up-high|Subida a cajón alto con mancuernas
+step-up-with-knee-drive|Subida al cajón con rodilla arriba
+barbell-step-up-knee-drive|Subida al cajón con barra y rodilla arriba
+barbell-front-rack-step-up-knee-drive|Subida al cajón con barra frontal y rodilla arriba
+pistol-squat|Sentadilla pistol
+assisted-pistol-squat|Sentadilla pistol asistida
+single-leg-barbell-squat-low-box|Sentadilla a una pierna con barra (cajón bajo)
+single-leg-step-down|Bajada del cajón a una pierna
+bodyweight-alternating-lateral-lunge|Zancada lateral alterna sin peso
+dumbbell-lateral-lunge|Zancada lateral con mancuerna
+cossack-squat|Sentadilla cosaca
+dumbbell-cossack-squat|Sentadilla cosaca con mancuerna
+machine-leg-press|Prensa de piernas
+machine-45-degree-single-leg-press|Prensa a 45° a una pierna
+machine-horizontal-leg-press|Prensa horizontal
+single-leg-press|Prensa a una pierna
+calf-press|Gemelo en prensa
+machine-hack-squat|Hack squat en máquina
+reverse-hack-squat|Hack squat inversa
+pendulum-squat-v-squat|Sentadilla péndulo
+sissy-squat|Sentadilla sissy
+machine-goblet-sissy-squat|Sentadilla sissy en máquina con peso
+machine-leg-extension|Extensión de cuádriceps
+machine-plate-loaded-leg-extension|Extensión de cuádriceps con discos
+machine-single-leg-extension|Extensión de cuádriceps a una pierna
+seated-leg-curl|Curl femoral sentado
+seated-single-leg-curl|Curl femoral sentado a una pierna
+lying-leg-curl|Curl femoral tumbado
+hamstring-curl|Curl femoral
+dumbbell-leg-curl|Curl femoral con mancuerna
+band-leg-curl|Curl femoral con goma
+cable-single-leg-laying-leg-curl|Curl femoral en polea a una pierna
+nordic-hamstring-curl|Curl nórdico
+eccentric-nordic-assisted|Curl nórdico excéntrico asistido
+towel-slide-leg-curl|Curl femoral deslizante con toalla
+dumbbell-curl|Curl con mancuernas
+barbell-deadlift|Peso muerto
+barbell-rack-pull|Rack pull
+snatch-grip-deadlift|Peso muerto con agarre de arrancada
+deficit-deadlift|Peso muerto en déficit
+sumo-deadlift|Peso muerto sumo
+barbell-romanian-deadlift|Peso muerto rumano
+barbell-stiff-leg-deadlifts|Peso muerto piernas rígidas
+hip-hinge-speed-romanian-deadlift|Peso muerto rumano rápido
+deficit-barbell-romanian-deadlift|Peso muerto rumano en déficit
+smith-machine-sumo-romanian-deadlift|Peso muerto rumano sumo en multipower
+dumbbell-stiff-leg-deadlift|Peso muerto piernas rígidas con mancuernas
+deficit-dumbbell-romanian-deadlift|Peso muerto rumano en déficit con mancuernas
+kettlebell-romanian-deadlift|Peso muerto rumano con kettlebells
+dumbbell-deadlift|Peso muerto con mancuernas
+bodyweight-deadlift|Peso muerto sin peso
+dumbbell-cross-body-romanian-deadlift|Peso muerto rumano cruzado con mancuerna
+kickstand-dumbbell-romanian-deadlift|Peso muerto rumano con apoyo de puntera
+single-legged-romanian-deadlifts|Peso muerto rumano a una pierna
+single-leg-dumbbell-romanian-deadlift|Peso muerto rumano a una pierna con mancuerna
+single-leg-dumbbell-romanian-deadlift-deficit|Peso muerto rumano a una pierna en déficit
+barbell-spinal-jefferson-curl|Jefferson curl con barra
+bodyweight-spinal-jefferson-curl|Jefferson curl sin peso
+dumbbell-spinal-jefferson-curl|Jefferson curl con mancuernas
+kettlebell-spinal-jefferson-curl|Jefferson curl con kettlebell
+good-mornings|Buenos días con barra
+dumbbell-good-morning|Buenos días con mancuerna
+band-good-morning|Buenos días con goma
+band-romanian-deadlift|Peso muerto rumano con goma
+hip-hinge-drill|Práctica de bisagra de cadera
+romanian-deadlift-hamstring-sweeps|Barridos de isquios caminando
+kettlebell-sumo-deadlift|Peso muerto sumo con kettlebell
+kettlebell-swing|Swing con kettlebell
+trap-bar-deadlift|Peso muerto con barra hexagonal
+dumbbell-farmer-carry|Paseo del granjero con mancuernas
+kettlebell-farmers-carry|Paseo del granjero con kettlebells
+trap-bar-carry|Paseo con barra hexagonal
+dumbbell-suitcase-carry|Paseo de la maleta con mancuerna
+kettlebell-suitcase-carry|Paseo de la maleta con kettlebell
+cable-pull-through|Pull through en polea
+band-pull-through|Pull through con goma
+lever-romanian-deadlift-plate-loaded|Peso muerto rumano en máquina
+glute-bridge|Puente de glúteo
+barbell-glute-bridge|Puente de glúteo con barra
+band-glute-bridge|Puente de glúteo con goma
+frog-pump|Puente de glúteo rana
+single-leg-glute-bridge|Puente de glúteo a una pierna
+barbell-hip-thrust|Hip thrust con barra
+b-stance-hip-thrust|Hip thrust con apoyo desigual
+single-leg-hip-thrust|Hip thrust a una pierna
+dumbbell-single-leg-hip-thrust|Hip thrust a una pierna con mancuerna
+kettlebell-hip-thrust|Hip thrust con kettlebell
+dumbbell-heels-elevated-hip-thrust|Hip thrust con talones elevados y mancuerna
+dumbbell-figure-four-heels-elevated-hip-thrust|Hip thrust en figura de 4 con mancuerna
+dumbbell-feet-elevated-glute-bridge|Puente de glúteo con pies elevados y mancuerna
+machine-hip-thrust|Hip thrust en máquina
+single-leg-slider-leg-curl|Curl femoral deslizante a una pierna
+stability-ball-leg-curl|Curl femoral con fitball
+machine-45-degree-back-extension|Extensión de espalda a 45°
+back-extension|Extensión de espalda
+b-stance-back-extension|Extensión de espalda con apoyo desigual
+dumbbell-back-extension|Extensión de espalda con mancuerna
+machine-back-extension|Extensión de espalda en máquina
+reverse-hyperextension|Hiperextensión inversa
+roman-chair-45-degree-side-bend|Flexión lateral en silla romana
+supermans|Superman
+dumbbell-superman|Superman con mancuernas
+banded-clamshell|Almeja con goma
+bodyweight-hip-abduction|Abducción de cadera sin peso
+band-hip-abduction|Abducción de cadera con goma
+cable-hip-abduction|Abducción de cadera en polea
+standing-cable-hip-abduction|Abducción de cadera de pie en polea
+cable-kickback|Patada de glúteo en polea
+cable-bench-straight-leg-kickback|Patada de glúteo en polea sobre banco
+glute-kickback-machine|Patada de glúteo en máquina
+fire-hydrants|Hidrante
+quadruped-bent-knee-hip-extension|Patada de glúteo en cuadrupedia
+hip-circles|Círculos de cadera
+machine-hip-abduction|Abductores en máquina
+machine-hip-adduction|Aductores en máquina
+slider-adductor-slide|Deslizamiento de aductores
+banded-monster-walk|Paso del monstruo con goma
+kettlebell-calf-raise|Elevación de talones con kettlebell
+single-leg-standing-calf-raise|Elevación de talón a una pierna
+dumbbell-single-leg-calf-raise|Elevación de talón a una pierna con mancuerna
+eccentric-calf-lowers|Bajada excéntrica de gemelo
+standing-calf-raise-machine|Gemelo de pie en máquina
+standing-calf-raise-machine-shrug|Gemelo de pie en máquina con encogimiento
+smith-machine-calf-raise|Gemelo en multipower
+bent-knee-soleus-raise|Sóleo con rodilla flexionada
+bodyweight-donkey-calf-raise|Gemelo tipo burro
+machine-seated-calf-raise|Gemelo sentado en máquina
+seated-calf-raise|Gemelo sentado
+tibialis-raise|Elevación de tibial
+dumbbell-tibialis-raise|Elevación de tibial con mancuerna
+banded-eccentric-tibialis-raise|Tibial excéntrico con goma
+barbell-bench-press|Press banca
+wide-grip-barbell-bench-press|Press banca con agarre ancho
+barbell-close-grip-bench-press|Press banca con agarre cerrado
+reverse-grip-barbell-bench-press|Press banca con agarre inverso
+barbell-incline-bench-press|Press inclinado con barra
+barbell-high-incline-bench-press|Press muy inclinado con barra
+decline-barbell-bench-press|Press declinado con barra
+smith-machine-bench-press|Press banca en multipower
+smith-machine-close-grip-bench-press|Press cerrado en multipower
+smith-machine-incline-bench-press|Press inclinado en multipower
+smith-machine-decline-bench-press|Press declinado en multipower
+jm-press|JM press
+barbell-floor-press|Press en el suelo con barra
+dumbbell-bench-press|Press banca con mancuernas
+dumbbell-incline-bench-press|Press inclinado con mancuernas
+dumbbell-decline-bench-press|Press declinado con mancuernas
+neutral-grip-dumbbell-bench-press|Press banca con mancuernas en agarre neutro
+dumbbell-neutral-high-incline-bench-press|Press muy inclinado con mancuernas en agarre neutro
+floor-press|Press en el suelo
+dumbbell-single-arm-chest-press|Press de pecho a un brazo con mancuerna
+kettlebell-bench-press|Press banca con kettlebells
+kettlebell-incline-bench-press|Press inclinado con kettlebells
+kettlebell-floor-press|Press en el suelo con kettlebells
+dumbbell-chest-fly|Aperturas con mancuernas
+dumbbell-incline-chest-fly|Aperturas inclinadas con mancuernas
+dumbbell-decline-chest-fly|Aperturas declinadas con mancuernas
+incline-dumbbell-fly-with-twist|Aperturas inclinadas con giro
+cable-bench-chest-fly|Aperturas en banco con polea
+cable-bench-press|Press banca en polea
+cable-incline-bench-press|Press inclinado en polea
+cable-decline-bench-press|Press declinado en polea
+barbell-pullover|Pullover con barra
+dumbbell-pullover|Pullover con mancuerna
+front-raise-and-pullover|Elevación frontal con pullover
+band-pullover|Pullover con goma
+barbell-skullcrusher|Press francés con barra
+ez-bar-skullcrusher|Press francés con barra Z
+dumbbell-skullcrusher|Press francés con mancuernas
+dumbbell-decline-skullcrusher|Press francés declinado con mancuernas
+tate-press|Press Tate
+push-up|Flexiones
+wide-push-up|Flexiones abiertas
+bodyweight-knee-push-ups|Flexiones con rodillas apoyadas
+diamond-push-ups|Flexiones diamante
+incline-push-up|Flexiones inclinadas
+bodyweight-elevated-push-up|Flexiones con manos elevadas
+close-grip-incline-push-up|Flexiones inclinadas cerradas
+wide-incline-push-up|Flexiones inclinadas abiertas
+decline-push-up|Flexiones declinadas
+stability-ball-feet-elevated-push-up|Flexiones con pies en fitball
+dumbbell-close-grip-push-up|Flexiones cerradas sobre mancuernas
+plyometric-kettlebell-push-up|Flexiones pliométricas con kettlebell
+reverse-grip-incline-push-up|Flexiones inclinadas con agarre inverso
+archer-push-up|Flexiones arquero
+push-up-plus|Flexiones con protracción escapular
+plyometric-push-up-test|Flexiones pliométricas
+incline-push-up-depth-jump|Flexiones con caída desde altura
+pike-push-up|Flexiones en pica
+parallel-bar-dips|Fondos en paralelas
+parallel-bar-support-hold|Apoyo mantenido en paralelas
+bench-dips|Fondos en banco
+machine-dips|Fondos en máquina
+machine-chest-press|Press de pecho en máquina
+incline-machine-chest-press|Press inclinado en máquina
+decline-machine-chest-press|Press declinado en máquina
+lever-incline-single-arm-chest-press|Press inclinado a un brazo en máquina
+lever-lying-chest-press-plate-loaded|Press de pecho tumbado en máquina
+machine-pec-fly|Contractora de pecho
+reverse-pec-deck|Contractora inversa (deltoides posterior)
+cable-pec-fly|Cruce de poleas
+cable-high-to-low-fly|Cruce de poleas de arriba abajo
+cable-low-to-high-fly|Cruce de poleas de abajo arriba
+single-arm-cable-fly|Cruce de polea a un brazo
+cable-chest-press|Press de pecho en polea
+cable-standing-single-arm-chest-press|Press de pecho a un brazo en polea
+barbell-overhead-press|Press militar de pie
+seated-barbell-military-press|Press militar sentado con barra
+z-press|Press Z
+smith-machine-seated-overhead-press|Press militar sentado en multipower
+behind-the-neck-press|Press tras nuca
+bradford-press|Press Bradford
+standing-dumbbell-overhead-press|Press de hombros de pie con mancuernas
+dumbbell-seated-overhead-press|Press de hombros sentado con mancuernas
+standing-neutral-grip-dumbbell-overhead-press|Press de hombros de pie en agarre neutro
+single-arm-dumbbell-overhead-press|Press de hombros a un brazo con mancuerna
+dumbbell-single-arm-neutral-overhead-press|Press de hombros a un brazo en agarre neutro
+standing-alternating-dumbbell-overhead-press|Press de hombros alterno de pie
+two-arm-kettlebell-military-press|Press militar con dos kettlebells
+kettlebell-seated-overhead-press|Press de hombros sentado con kettlebells
+single-arm-kettlebell-military-press-to-side|Press militar lateral con kettlebell
+arnold-press|Press Arnold
+dumbbell-push-press|Push press con mancuernas
+kettlebell-push-press|Push press con kettlebells
+selectorized-overhead-press-machine|Press de hombros en máquina
+machine-plate-loaded-front-military-press|Press militar en máquina de discos
+cable-overhead-press|Press de hombros en polea
+band-overhead-press|Press de hombros con goma
+dumbbell-lateral-raise|Elevaciones laterales con mancuernas
+dumbbell-seated-lateral-raises|Elevaciones laterales sentado
+dumbbell-seated-full-lateral-raise|Elevaciones laterales completas sentado
+band-lateral-raise|Elevaciones laterales con goma
+band-single-arm-lateral-raise|Elevación lateral a un brazo con goma
+cable-low-single-arm-lateral-raise|Elevación lateral en polea baja
+leaning-single-arm-dumbbell-lateral-raise|Elevación lateral inclinada con mancuerna
+leaning-cable-lateral-raise|Elevación lateral inclinada en polea
+machine-lateral-raise|Elevaciones laterales en máquina
+lying-single-arm-lateral-raise|Elevación lateral tumbado a un brazo
+dumbbell-lying-single-arm-rear-lateral-raise|Elevación posterior tumbado a un brazo
+single-arm-incline-lateral-raise|Elevación lateral en banco inclinado
+dumbbell-front-raise|Elevaciones frontales con mancuernas
+barbell-front-raise|Elevaciones frontales con barra
+kettlebell-front-raise|Elevaciones frontales con kettlebell
+plate-front-raise|Elevaciones frontales con disco
+lateral-raise-to-front-raise|Elevación lateral a frontal
+cable-front-raise|Elevaciones frontales en polea
+dumbbell-incline-front-raise|Elevaciones frontales en banco inclinado
+dumbbell-laying-reverse-fly|Pájaros tumbado con mancuernas
+dumbbell-rear-delt-fly|Pájaros con mancuernas
+dumbbell-seated-rear-delt-fly|Pájaros sentado con mancuernas
+cable-crossover-rear-delt-fly|Pájaros en cruce de poleas
+prone-y-t-raises|Elevaciones Y-T boca abajo
+anti-gravity-press|Press antigravedad
+barbell-upright-row|Remo al mentón con barra
+ez-bar-upright-row|Remo al mentón con barra Z
+dumbbell-upright-row|Remo al mentón con mancuernas
+dumbbell-single-arm-upright-row|Remo al mentón a un brazo
+cable-upright-row|Remo al mentón en polea
+cable-rope-upright-row|Remo al mentón en polea con cuerda
+cuban-press|Press cubano
+barbell-shrug|Encogimientos con barra
+dumbbell-shrug|Encogimientos con mancuernas
+kettlebell-shrug|Encogimientos con kettlebells
+trap-bar-shrug|Encogimientos con barra hexagonal
+smith-machine-standing-shrugs|Encogimientos en multipower
+dumbbell-seated-shrug|Encogimientos sentado con mancuernas
+band-shrug|Encogimientos con goma
+barbell-behind-the-back-30-degree-shrug|Encogimientos con barra por detrás
+cable-30-degree-shrug|Encogimientos a 30° en polea
+band-external-rotation|Rotación externa con goma
+cable-external-rotation|Rotación externa en polea
+band-internal-rotation-endurance-test|Rotación interna con goma
+dumbbell-halo|Halo con mancuerna
+kettlebell-halo|Halo con kettlebell
+landmine-press|Press landmine
+single-arm-landmine-press|Press landmine a un brazo
+overhead-hold-with-load|Mantener peso sobre la cabeza
+smith-machine-single-arm-shoulder-press-seated-side-on|Press de hombro lateral a un brazo en multipower
+broomstick-pass-throughs|Pasadas de hombro con pica
+band-shoulder-dislocates|Dislocaciones de hombro con goma
+arm-circles-front-back|Círculos de brazos
+plate-pinch|Pinza de discos
+barbell-curl|Curl con barra
+close-grip-barbell-curl|Curl con barra en agarre cerrado
+wide-grip-barbell-curl|Curl con barra en agarre ancho
+reverse-grip-barbell-curl|Curl inverso con barra
+ez-bar-curl|Curl con barra Z
+barbell-drag-curl|Curl arrastrado con barra
+dumbbell-hammer-curl|Curl martillo
+seated-dumbbell-curl|Curl sentado con mancuernas
+alternating-hammer-curl|Curl martillo alterno
+cross-body-hammer-curl|Curl martillo cruzado
+dumbbell-standing-single-arm-curl|Curl a un brazo de pie
+dumbbell-standing-single-arm-hammer-curl|Curl martillo a un brazo de pie
+zottman-curl|Curl Zottman
+kettlebell-curl|Curl con kettlebells
+kettlebell-goblet-curl|Curl goblet con kettlebell
+backpack-curls|Curl con mochila
+band-curl|Curl con goma
+cable-bar-curl|Curl en polea con barra
+cable-bar-reverse-grip-curl|Curl inverso en polea con barra
+cable-rope-hammer-curl|Curl martillo en polea con cuerda
+bayesian-curl|Curl bayesiano en polea
+dumbbell-incline-curl|Curl inclinado con mancuernas
+dumbbell-incline-hammer-curl|Curl martillo inclinado
+spider-curl|Curl araña
+dumbbell-concentration-curl|Curl concentrado
+ez-bar-preacher-curl|Curl predicador con barra Z
+ez-bar-reverse-preacher-curl|Curl predicador inverso con barra Z
+dumbbell-preacher-curl|Curl predicador con mancuerna
+dumbbell-hammer-preacher-curl|Curl predicador martillo
+machine-preacher-curl|Curl predicador en máquina
+dumbbell-single-arm-incline-bench-preacher-curl|Curl predicador a un brazo en banco inclinado
+towel-isometric-curls|Curl isométrico con toalla
+cable-bar-pushdown|Extensión de tríceps en polea con barra
+reverse-grip-tricep-pushdown|Extensión de tríceps en agarre inverso
+cable-rope-pushdown|Extensión de tríceps en polea con cuerda
+machine-cable-v-bar-push-downs|Extensión de tríceps en polea con barra V
+cable-single-arm-rope-pushdown|Extensión de tríceps a un brazo con cuerda
+cross-body-cable-tricep-extension|Extensión de tríceps cruzada en polea
+cable-rope-overhead-tricep-extension|Extensión de tríceps sobre la cabeza con cuerda
+cable-overhead-straight-bar-extensions|Extensión de tríceps sobre la cabeza con barra
+cable-overhead-tricep-press|Press de tríceps sobre la cabeza en polea
+single-arm-overhead-cable-extension|Extensión de tríceps sobre la cabeza a un brazo en polea
+single-arm-tricep-extension|Extensión de tríceps a un brazo
+dumbbell-seated-overhead-tricep-extension|Extensión de tríceps sentado con mancuerna
+dumbbell-tricep-kickback|Patada de tríceps con mancuerna
+band-tricep-kickbacks|Patada de tríceps con goma
+cable-tricep-kickback|Patada de tríceps en polea
+machine-tricep-extension|Extensión de tríceps en máquina
+barbell-wrist-curl|Curl de muñeca con barra
+dumbbell-wrist-curl|Curl de muñeca con mancuernas
+dumbbell-wrist-extension|Extensión de muñeca con mancuernas
+loaded-wrist-flexor-eccentric|Excéntrico de flexores de muñeca
+loaded-wrist-extensor-eccentric|Excéntrico de extensores de muñeca
+cable-wrist-curl|Curl de muñeca en polea
+controlled-forearm-pronation-supination|Pronación y supinación de antebrazo
+wrist-roller|Rodillo de muñeca
+barbell-bent-over-row|Remo con barra
+barbell-bent-over-row-overhand|Remo con barra en agarre prono
+underhand-barbell-row|Remo con barra en agarre supino
+yates-row|Remo Yates
+barbell-rear-delt-row|Remo para deltoides posterior con barra
+smith-machine-bent-over-row|Remo inclinado en multipower
+pendlay-row|Remo Pendlay
+dumbbell-row-bilateral|Remo con dos mancuernas
+kettlebell-row|Remo con kettlebells
+backpack-row|Remo con mochila
+band-row|Remo con goma
+kettlebell-gorilla-row|Remo gorila con kettlebells
+dumbbell-single-arm-row|Remo a un brazo con mancuerna
+kettlebell-single-arm-row|Remo a un brazo con kettlebell
+dumbbell-row-unilateral|Remo unilateral con mancuerna
+kettlebell-row-single|Remo unilateral con kettlebell
+single-arm-landmine-row|Remo landmine a un brazo
+meadows-row|Remo Meadows
+landmine-t-bar-rows|Remo en T con landmine
+chest-supported-dumbbell-row|Remo con mancuernas y pecho apoyado
+dumbbell-incline-row-elbows-in|Remo inclinado con codos pegados
+chest-supported-t-bar-row|Remo en T con pecho apoyado
+machine-plate-loaded-t-bar-row|Remo en T en máquina
+seal-row|Remo foca
+lying-cambered-barbell-row|Remo tumbado con barra curva
+inverted-row|Remo invertido
+towel-doorframe-row|Remo con toalla en puerta
+kettlebell-renegade-rows|Remo renegado con kettlebells
+machine-seated-cable-row|Remo sentado en polea
+wide-grip-seated-cable-row|Remo sentado en polea con agarre ancho
+straight-bar-bench-mid-row|Remo en banco con barra recta
+cable-supinating-row|Remo en polea con supinación
+cable-seated-single-arm-row|Remo sentado a un brazo en polea
+cable-single-arm-underhand-grip-row|Remo a un brazo en polea en agarre supino
+cable-row-bar-standing-row|Remo de pie en polea con barra
+cable-single-arm-neutral-grip-row|Remo a un brazo en polea en agarre neutro
+cable-single-arm-rear-delt-row|Remo para deltoides posterior a un brazo en polea
+cable-single-arm-high-row-bench-supported|Remo alto a un brazo en polea con banco
+hammer-strength-high-row|Remo alto en máquina
+hammer-strength-single-arm-high-row|Remo alto a un brazo en máquina
+hammer-strength-iso-lateral-row|Remo en máquina con pecho apoyado
+hammer-strength-single-arm-iso-lateral-row|Remo a un brazo en máquina con pecho apoyado
+machine-neutral-row|Remo en máquina en agarre neutro
+machine-underhand-row|Remo en máquina en agarre supino
+cable-rope-face-pulls|Face pull con cuerda
+cable-bar-face-pull|Face pull con barra
+cable-rope-kneeling-face-pull|Face pull de rodillas
+cable-seated-rope-face-pull|Face pull sentado
+band-high-face-pull|Face pull con goma
+pull-ups|Dominadas
+wide-grip-pull-up|Dominadas con agarre ancho
+chin-ups|Dominadas supinas
+neutral-grip-pull-up|Dominadas en agarre neutro
+weighted-pull-ups|Dominadas con lastre
+band-assisted-pull-up|Dominadas asistidas con goma
+foot-assisted-pull-up|Dominadas asistidas con los pies
+machine-assisted-pull-up|Dominadas asistidas en máquina
+l-sit-pull-up|Dominadas en L
+dead-hang|Colgarse de la barra
+scapular-pull-up|Dominadas escapulares
+towel-hang|Colgarse de una toalla
+muscle-up|Muscle-up
+lat-pulldown|Jalón al pecho
+wide-grip-lat-pulldown|Jalón al pecho con agarre ancho
+narrow-pulldown|Jalón con agarre estrecho
+neutral-grip-lat-pulldown|Jalón en agarre neutro
+single-arm-lat-pulldown|Jalón a un brazo
+band-seated-pulldown|Jalón sentado con goma
+band-kneeling-pulldown|Jalón de rodillas con goma
+machine-pulldown|Jalón en máquina
+lever-lateral-wide-pulldown|Jalón ancho en máquina de palanca
+machine-lat-pullover|Pullover en máquina
+straight-arm-lat-pulldown|Jalón con brazos rectos
+cable-rope-pullover|Pullover en polea con cuerda
+crunches|Crunch
+sit-up|Abdominal completo
+dumbbell-situp|Abdominal completo con mancuerna
+press-sit-up|Abdominal completo con press
+v-up|V-up
+hollow-body-hold|Hollow hold
+lying-straight-leg-raise|Elevación de piernas rectas tumbado
+reverse-crunch|Crunch inverso
+bicycle-crunches|Crunch bicicleta
+dead-bug|Dead bug
+dead-bug-weighted|Dead bug con peso
+dumbbell-russian-twist|Giro ruso con mancuerna
+bodyweight-russian-twist|Giro ruso sin peso
+decline-crunch|Crunch declinado
+decline-sit-up|Abdominal declinado
+dumbbell-decline-crunch-behind-head|Crunch declinado con mancuerna tras la cabeza
+bench-dragon-flag|Dragon flag en banco
+kneeling-cable-crunch|Crunch de rodillas en polea
+machine-crunch|Crunch en máquina
+selectorized-torso-rotation-machine|Rotación de torso en máquina
+front-plank-on-elbows|Plancha sobre codos
+rkc-plank|Plancha RKC
+body-saw|Plancha sierra
+hand-plank|Plancha sobre manos
+mountain-climber|Escalador
+bird-dog|Bird dog
+bear-crawl|Gateo del oso
+elbow-side-plank|Plancha lateral sobre codo
+dumbbell-side-plank|Plancha lateral con mancuerna
+side-plank-lateral-raise|Plancha lateral con elevación
+copenhagen-plank|Plancha Copenhague
+hanging-knee-raises|Elevación de rodillas colgado
+hanging-leg-raise|Elevación de piernas colgado
+toes-to-bar|Pies a la barra
+dip-bar-knee-raise|Elevación de rodillas en paralelas
+weighted-parallel-bar-straight-leg-raise|Elevación de piernas en paralelas con lastre
+l-sit-hold-parallel-bars|L-sit en paralelas
+captains-chair-knee-raise|Elevación de rodillas en silla romana
+cable-wood-chopper|Leñador en polea
+standing-high-to-low-cable-chop|Leñador en polea de arriba abajo
+cable-standing-low-to-high-wood-chopper|Leñador en polea de abajo arriba
+band-wood-chopper|Leñador con goma
+pallof-press|Press Pallof
+cable-pallof-press|Press Pallof en polea
+dumbbell-side-bend|Flexión lateral con mancuerna
+cable-side-bend|Flexión lateral en polea
+power-clean-no-overhead-press|Cargada de potencia
+hang-power-clean|Cargada de potencia colgante
+hang-clean|Cargada colgante
+barbell-clean-and-press|Cargada y press con barra
+barbell-clean-and-jerk|Dos tiempos
+push-jerk|Push jerk
+split-jerk|Split jerk
+barbell-snatch|Arrancada
+barbell-power-snatch|Arrancada de potencia
+hang-snatch|Arrancada colgante
+barbell-muscle-snatch|Arrancada muscular
+snatch-pull|Tirón de arrancada
+snatch-grip-high-pull|Tirón alto con agarre de arrancada
+single-arm-dumbbell-snatch|Arrancada a un brazo con mancuerna
+dumbbell-single-arm-clean-and-press|Cargada y press a un brazo con mancuerna
+double-kettlebell-clean-and-press|Cargada y press con dos kettlebells
+burpee|Burpee
+squat-thrusts|Medio burpee
+devil-press|Devil press
+man-maker|Man maker
+dumbbell-turkish-get-up|Levantamiento turco con mancuerna
+kettlebell-turkish-get-up|Levantamiento turco con kettlebell
+dumbbell-windmill|Molino con mancuerna
+kettlebell-windmill|Molino con kettlebell
+wall-ball|Wall ball
+medicine-ball-throw|Lanzamiento de balón medicinal
+vertical-jump|Salto vertical
+jump-squats|Sentadilla con salto
+pogo-hops|Saltos pogo
+tuck-jump|Salto con rodillas al pecho
+snap-down-landing|Aterrizaje rápido
+jumping-jack|Jumping jack
+jump-rope|Comba
+box-jump|Salto al cajón
+broad-jump|Salto de longitud
+single-leg-hop|Saltos a una pierna
+timed-side-hop-test|Saltos laterales
+skater-bound|Salto del patinador
+2-to-1-landing|Salto a dos pies y caída a uno
+suspension-row|Remo en TRX
+suspension-biceps-curl|Curl de bíceps en TRX
+suspension-reverse-biceps-curl|Curl inverso en TRX
+suspension-face-pull|Face pull en TRX
+suspension-y-raise|Elevación en Y en TRX
+suspension-t-fly|Apertura en T en TRX
+suspension-i-raise|Elevación en I en TRX
+suspension-w-fly|Apertura en W en TRX
+suspension-shoulder-scarecrow|Espantapájaros en TRX
+suspension-single-arm-row|Remo a un brazo en TRX
+suspension-single-arm-biceps-curl|Curl a un brazo en TRX
+suspension-power-pull|Tirón explosivo en TRX
+suspension-inverted-row|Remo invertido en TRX
+suspension-inverted-biceps-curl|Curl invertido en TRX
+suspension-squat|Sentadilla en TRX
+suspension-squat-row|Sentadilla con remo en TRX
+suspension-assisted-hip-hinge|Bisagra de cadera asistida en TRX
+suspension-assisted-jump-squat|Sentadilla con salto asistida en TRX
+suspension-assisted-lateral-lunge|Zancada lateral asistida en TRX
+suspension-assisted-reverse-lunge|Zancada atrás asistida en TRX
+suspension-assisted-single-leg-squat|Sentadilla a una pierna asistida en TRX
+suspension-assisted-single-leg-hinge|Bisagra a una pierna asistida en TRX
+suspension-crossing-balance-lunge|Zancada cruzada en TRX
+suspension-resisted-rotation|Rotación con resistencia en TRX
+suspension-chest-press|Press de pecho en TRX
+suspension-chest-fly|Aperturas en TRX
+suspension-split-fly|Aperturas con pies en tijera en TRX
+suspension-single-leg-chest-press|Press de pecho a una pierna en TRX
+suspension-clock-press|Press reloj en TRX
+suspension-standing-triceps-extension|Extensión de tríceps de pie en TRX
+suspension-kneeling-triceps-extension|Extensión de tríceps de rodillas en TRX
+suspension-kneeling-rollout|Rollout de rodillas en TRX
+suspension-single-arm-chest-press|Press de pecho a un brazo en TRX
+suspension-chest-stretch|Estiramiento de pecho en TRX
+suspension-high-plank|Plancha alta en TRX
+suspension-feet-elevated-push-up|Flexiones con pies en TRX
+suspension-knee-tuck|Rodillas al pecho en TRX
+suspension-pike|Pica en TRX
+suspension-atomic-push-up|Flexión atómica en TRX
+suspension-mountain-climber|Escalador en TRX
+suspension-body-saw|Plancha sierra en TRX
+suspension-inverted-shoulder-press|Press de hombros invertido en TRX
+suspension-hamstring-curl|Curl femoral en TRX
+suspension-hip-press|Puente de cadera en TRX
+suspension-hamstring-stretch|Estiramiento de isquios en TRX
+suspension-lunge|Zancada en TRX
+suspension-sprinter-start|Salida de velocista en TRX
+suspension-half-kneeling-hip-flexor-stretch|Estiramiento de flexor de cadera en TRX
+suspension-side-plank|Plancha lateral en TRX
+suspension-burpee|Burpee en TRX
+90-90-hip-switches|Cambios de cadera 90/90
+pilates-mermaid|Sirena de pilates
+knee-flexion-extension-range-of-motion|Movilidad de rodilla
+supine-overhead-shoulder-flexion-test|Flexión de hombro tumbado
+abdominals-stretch-variation-four|Estiramiento abdominal 4
+thomas-test-hip-extension|Test de Thomas (extensión de cadera)
+thoracic-extension-over-foam-roller|Extensión torácica con foam roller
+open-book-rotation|Rotación torácica en libro abierto
+cat-camel|Gato-camello
+quadruped-thoracic-rotation|Rotación torácica en cuadrupedia
+frog-rock-backs|Balanceo de rana
+prone-press-up-spinal-extension|Extensión lumbar boca abajo
+abdominals-stretch-variation-one|Estiramiento abdominal 1
+abdominals-stretch-variation-three|Estiramiento abdominal 3
+abdominals-stretch-variation-two|Estiramiento abdominal 2
+half-kneeling-hip-flexor-rock|Balanceo de flexor de cadera
+banded-ankle-dorsiflexion-mobilization|Movilidad de tobillo con goma
+knee-to-wall-ankle-dorsiflexion-test|Tobillo: rodilla a la pared
+adductor-groin-stretch|Estiramiento de aductores
+leg-swings-front-to-back|Balanceos de pierna adelante y atrás
+single-leg-balance|Equilibrio a una pierna
+single-leg-balance-reach|Equilibrio a una pierna con alcance
+walking-knee-hugs|Rodillas al pecho caminando
+standing-wall-shoulder-opening-stretch|Apertura de hombro en pared
+spiderman-stretch|Estiramiento Spiderman
+worlds-greatest-stretch|El mejor estiramiento del mundo
+seated-ankle-circles|Círculos de tobillo sentado
+seated-chin-tuck-neck-retraction|Retracción de cuello sentado
+seated-lateral-neck-flexion-hold|Inclinación lateral de cuello sentado
+seated-pelvic-tilt-anterior-posterior|Basculación pélvica sentado
+seated-shoulder-rolls-scapular-retraction|Círculos de hombros sentado
+seated-thoracic-extension-chest-opener|Apertura de pecho sentado
+seated-wrist-extensor-stretch|Estiramiento de extensores de muñeca
+seated-wrist-flexor-stretch|Estiramiento de flexores de muñeca
+seated-hip-rotation-range-test|Rotación de cadera sentado
+neck-curl|Flexión de cuello
+neck-extension|Extensión de cuello
+heel-and-toe-walks|Marcha de talones y puntas
+treadmill-run|Correr en cinta
+incline-treadmill-walk|Caminar en cinta inclinada
+long-run|Tirada larga
+tempo-run|Carrera a ritmo
+running-intervals|Intervalos de carrera
+running-cooldown|Trote de vuelta a la calma
+hill-climb-repeats|Repeticiones en cuesta
+trail-run|Trail running
+high-knees-running|Skipping
+bounds|Zancadas saltadas
+hiking|Senderismo
+single-leg-bound|Salto largo a una pierna
+lunge-sprint|Zancada con sprint
+indoor-cycling-spin-bike|Bici de spinning
+steady-state-ride|Bici a ritmo constante
+upright-stationary-bike|Bici estática
+cycling-warmup|Bici: calentamiento
+cycling-cooldown|Bici: vuelta a la calma
+cycling-intervals|Bici: intervalos
+cycling-sprint|Bici: sprint
+assault-bike|Assault bike
+elliptical|Elíptica
+arc-trainer|Arc trainer
+stair-climber|Escaladora
+versaclimber|VersaClimber
+steady-state-rowing-machine|Remo ergómetro a ritmo constante
+rowing-intervals|Remo ergómetro: intervalos
+rowing-sprint|Remo ergómetro: sprint
+ski-erg|SkiErg
+battle-ropes|Cuerdas de batalla
+sled-push-pull|Empuje y arrastre de trineo
+sled-pull|Arrastre de trineo
+shadow-boxing|Boxeo de sombra
+freestyle-swim|Natación a crol
+swim-sprint-intervals|Natación: series rápidas
+swim-pull-drill|Natación: solo brazos
+swim-kick-drill|Natación: solo pies
+backstroke-swim|Natación a espalda
+breaststroke-swim|Natación a braza
+butterfly-swim|Natación a mariposa
