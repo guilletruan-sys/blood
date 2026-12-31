@@ -1,5 +1,5 @@
 {
-  "name": "gimnasio",
+  "name": "blood",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -11,7 +11,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
     "test": "vitest run",
-    "imagenes": "node scripts/render.mjs"
+    "imagenes": "node scripts/render.mjs",
+    "logo": "node scripts/logo.mjs"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^6.0.2",

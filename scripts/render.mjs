@@ -1,5 +1,5 @@
-// Draws the thumbnail of every exercise, the muscle map and the app icon, with the models in public/data.
-// It needs Google Chrome:  npm run imagenes  (only the icon:  npm run imagenes icono)
+// Draws the thumbnail of every exercise and the muscle map, with the models in public/data.
+// It needs Google Chrome:  npm run imagenes
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
@@ -59,37 +59,11 @@ async function map() {
   await page.close()
 }
 
-/** The app icon: the chest at work. */
-async function icon() {
-  const page = await studio()
-  await page.evaluate(() => studio.size(1500, 3200))
-  const donor = catalog.find((e) => e.muscles[0].name === 'Chest')
-  const url = (data) => `url(data:image/webp;base64,${data})`
-  const body = url(await page.evaluate(([p]) => studio.body(p[0], p[1], 'male', false), [POSE]))
-  const chest = url(await page.evaluate(([p, d]) => studio.mask(p[0], p[1], 'male', false, d, 1), [POSE, donor.id]))
-  const flat = await browser.newPage({ viewport: { width: 512, height: 512 } })
-  await flat.setContent(`<style>
-    body { margin: 0; height: 512px; overflow: hidden; background: radial-gradient(circle at 50% 38%, #4b5e73, #1b2530 62%, #0d1319) }
-    div, i { position: absolute; background-size: 100% 100%; -webkit-mask-size: 100% 100% }
-    div { width: 760px; height: 1621px; left: -124px; top: -168px; isolation: isolate; background-image: ${body}; -webkit-mask-image: ${body} }
-    i { inset: 0; background: #ff4a20; mix-blend-mode: color; -webkit-mask-image: ${chest} }
-  </style><div><i></i></div>`)
-  for (const size of [512, 192, 180]) {
-    await flat.setViewportSize({ width: size, height: size })
-    await flat.evaluate((n) => (document.documentElement.style.zoom = n / 512), size)
-    await flat.waitForTimeout(100)
-    await flat.screenshot({ path: `public/icon-${size}.png` })
-  }
-  await flat.close()
-  await page.close()
-}
-
 const start = Date.now()
-if (process.argv.includes('icono')) await icon()
-else await Promise.all([map(), icon(), thumbnails(), thumbnails(), thumbnails(), thumbnails()])
+await Promise.all([map(), thumbnails(), thumbnails(), thumbnails(), thumbnails()])
 await browser.close()
 await server.close()
-console.log(`${process.argv.includes('icono') ? 0 : catalog.length * 2 - failed.length} miniaturas en ${Math.round((Date.now() - start) / 1000)} s`)
+console.log(`${catalog.length * 2 - failed.length} miniaturas en ${Math.round((Date.now() - start) / 1000)} s`)
 if (failed.length) {
   console.error(failed.join('\n'))
   process.exit(1)

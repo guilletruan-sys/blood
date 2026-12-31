@@ -6,7 +6,7 @@ import type { Sex } from '../player/asset'
 import { back } from '../router'
 import { backup, parseBackup, restore, update, useStore } from '../store'
 import { Offline } from './home'
-import { Choice, Icon, Sheet } from './kit'
+import { Choice, Icon, Logo, Sheet } from './kit'
 
 export function Settings() {
   const { prefs, sessions } = useStore()
@@ -15,7 +15,7 @@ export function Settings() {
   const [message, setMessage] = useState('')
 
   async function save() {
-    const name = `gimnasio-${localDay(Date.now())}.json`
+    const name = `blood-${localDay(Date.now())}.json`
     const copy = new File([backup()], name, { type: 'application/json' })
     if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [copy] })) {
       try {
@@ -92,6 +92,7 @@ export function Settings() {
           <a href="https://github.com/devteamdrew/gym3d">gym3d</a>, de devteamdrew (<a href={`${DATA}/equipment/gym3d-LICENSE.txt`}>licencia MIT</a>). Esta app orienta, pero no sustituye a un médico ni a un fisioterapeuta.
         </p>
       </section>
+      <Logo />
       {incoming && (
         <Sheet title="Recuperar copia" onClose={() => setIncoming(null)}>
           <p>

@@ -41,7 +41,10 @@ export function Icon({ name }: { name: keyof typeof PATHS }) {
 }
 
 /** A panel from the bottom. The browser handles focus, Escape and the backdrop. */
-export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ComponentChildren }) {
+export const Logo = () => <img class="logo" src={`${import.meta.env.BASE_URL}logo.svg`} alt="Blood" width="918" height="284" />
+
+/** With `logo`, the logo takes the place of the title, which is still read aloud. */
+export function Sheet({ title, logo, onClose, children }: { title: string; logo?: boolean; onClose: () => void; children: ComponentChildren }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const dialog = ref.current!
@@ -64,7 +67,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
       <div class="sheet-in">
         <i class="grab" aria-hidden="true" />
         <header>
-          <h2 tabIndex={-1}>{title}</h2>
+          <h2 tabIndex={-1}>{logo ? <Logo /> : title}</h2>
           <button class="round glass" onClick={onClose} aria-label="Cerrar">
             <Icon name="close" />
           </button>

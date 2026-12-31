@@ -9,7 +9,7 @@ function serviceWorker(): Plugin {
     apply: 'build',
     generateBundle(_, bundle) {
       const files = Object.keys(bundle).filter((f) => !/(vietnamese|latin-ext)/.test(f))
-      const own = ['manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'data/catalog.json']
+      const own = ['manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-mask-512.png', 'icon.svg', 'logo.svg', 'data/catalog.json']
       const list = ['./', ...files.filter((f) => f !== 'index.html'), ...own]
       const source = readFileSync('src/sw.js', 'utf8')
       const hash = createHash('sha256').update(source)

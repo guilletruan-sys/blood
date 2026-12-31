@@ -58,6 +58,8 @@ h1, h2 { text-wrap: balance }
 .page > section > .head { margin: 10px 0 0 }
 .box { padding: 18px; border-radius: var(--round); background: var(--s1); box-shadow: inset 0 0 0 1px var(--line) }
 .hint { color: var(--soft); font-size: 14.5px }
+.logo { display: block; width: 116px; height: auto; margin: 10px auto 4px }
+.sheet .logo { width: 142px; margin: 0 }
 .cue { padding: 13px 16px; background: var(--s2); border-radius: 16px; font-size: 15px }
 .cue.warn { display: flex; gap: 12px; background: rgb(245 193 97 / 0.12) }
 .cue.warn .icon { color: var(--amber) }

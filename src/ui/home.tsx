@@ -251,7 +251,7 @@ const prefsReady = () => state.prefs.sex !== null
 
 function Welcome() {
   return (
-    <Sheet title="Antes de empezar" onClose={() => update('prefs', (p) => void (p.sex ??= 'male'))}>
+    <Sheet title="Antes de empezar" logo onClose={() => update('prefs', (p) => void (p.sex ??= 'male'))}>
       <p>Elige el cuerpo que quieres ver en los ejercicios. Puedes cambiarlo en Ajustes.</p>
       <div class="row bodies">
         {([['male', 'Hombre'], ['female', 'Mujer']] as const).map(([sex, name]) => (

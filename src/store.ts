@@ -4,6 +4,7 @@ import type { Active, Day, PlanItem, Session, State } from './model'
 import { planFor, swap } from './plan'
 import { defaultDays, extraDay } from './routine'
 
+// The app was first called Gimnasio. The saved data and the backups keep that name, so that none is lost.
 const PREFIX = 'gimnasio.'
 type Key = keyof State
 
