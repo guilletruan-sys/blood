@@ -26,6 +26,7 @@ const PATHS = {
   up: 'M6 14l6-6 6 6',
   down: 'M6 10l6 6 6-6',
   close: 'M6 6l12 12M18 6L6 18',
+  dates: 'M5 6h14v14H5zM5 10.5h14M9 3.5v4M15 3.5v4',
   today: 'M2.5 12h2M19.5 12h2M5 8v8M8 5.5v13M16 5.5v13M19 8v8M8 12h8',
   body: 'M12 7.5a2.2 2.2 0 100-4.4 2.2 2.2 0 000 4.4zM5 10l7-.5 7 .5M12 9.5V14M12 14l-3 7M12 14l3 7',
   chart: 'M4 19h16M5 15l5-5 4 3 5-7',
@@ -40,10 +41,10 @@ export function Icon({ name }: { name: keyof typeof PATHS }) {
   )
 }
 
-/** A panel from the bottom. The browser handles focus, Escape and the backdrop. */
 export const Logo = () => <img class="logo" src={`${import.meta.env.BASE_URL}logo.svg`} alt="Blood" width="918" height="284" />
 
-/** With `logo`, the logo takes the place of the title, which is still read aloud. */
+/** A panel from the bottom. The browser handles focus, Escape and the backdrop.
+    With `logo`, the logo takes the place of the title, which is still read aloud. */
 export function Sheet({ title, logo, onClose, children }: { title: string; logo?: boolean; onClose: () => void; children: ComponentChildren }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {

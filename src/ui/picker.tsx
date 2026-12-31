@@ -40,11 +40,10 @@ export function Finder({ query, onChange }: { query: Query; onChange: (part: Par
 const LIMIT = 60
 
 /** Marks one or more exercises for the workout. Without a search it offers the known ones. */
-export function Picker({ onAdd }: { onAdd: (ids: string[]) => void }) {
+export function Picker({ taken, onAdd }: { taken: string[]; onAdd: (ids: string[]) => void }) {
   const [query, setQuery] = useState<Query>({ text: '', only: '' })
   const [marked, setMarked] = useState<string[]>([])
   const { active, sessions, days, prefs } = state
-  const taken = new Set(active?.items.map((i) => i.plan.ex))
   const known = useMemo(() => {
     const all = active ? [...sessions, active] : sessions
     return byNeed([...new Set([...days, ...sessions].flatMap((from) => from.items.map((i) => ('plan' in i ? i.plan.ex : i.ex))))].filter(exercise), all, days, Date.now())
@@ -69,11 +68,11 @@ export function Picker({ onAdd }: { onAdd: (ids: string[]) => void }) {
           const at = marked.indexOf(e.id)
           return (
             <li key={e.id}>
-              <button aria-pressed={at >= 0} disabled={taken.has(e.id)} onClick={() => toggle(e.id)}>
+              <button aria-pressed={at >= 0} disabled={taken.includes(e.id)} onClick={() => toggle(e.id)}>
                 <Mini id={e.id} />
                 <b>{e.name}</b>
                 <span>
-                  {taken.has(e.id) ? 'Ya está en el entreno' : e.muscles.filter((m) => m.share >= 0.5).slice(0, 2).map((m) => muscle(m.name)).join(', ')}
+                  {taken.includes(e.id) ? 'Ya está en el entreno' : e.muscles.filter((m) => m.share >= 0.5).slice(0, 2).map((m) => muscle(m.name)).join(', ')}
                   {prefs.careBack && loadsBack(e) && <em class="back-tag">Lumbar</em>}
                 </span>
                 <i class="mark" aria-hidden="true">

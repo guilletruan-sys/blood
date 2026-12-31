@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'preact/hooks'
-import { advise, lastSets } from './coach'
-import type { Active, Day, PlanItem, Session, State } from './model'
+import { advise, estimate, history, lastSets, localDay } from './coach'
+import type { Active, Day, PlanItem, Session, SetLog, State } from './model'
 import { planFor, swap } from './plan'
-import { defaultDays, extraDay } from './routine'
+import { defaultDays, extraDay, FREE } from './routine'
 
 // The app was first called Gimnasio. The saved data and the backups keep that name, so that none is lost.
 const PREFIX = 'gimnasio.'
@@ -13,6 +13,7 @@ const empty = (): State => ({
   days: defaultDays(),
   sessions: [],
   active: null,
+  draft: null,
   body: [],
   notes: {},
 })
@@ -89,7 +90,7 @@ export function start(day: Day) {
 }
 
 /** The way an exercise was planned before, or a sensible plan when it is new. */
-const known = (id: string) => [...state.days, ...[...state.sessions].reverse()].flatMap((from) => from.items.map((i) => ('plan' in i ? i.plan : i))).find((p) => p.ex === id) ?? planFor(id)
+export const known = (id: string) => [...state.days, ...[...state.sessions].reverse()].flatMap((from) => from.items.map((i) => ('plan' in i ? i.plan : i))).find((p) => p.ex === id) ?? planFor(id)
 
 /** Adds exercises at the end of the workout. It goes to the first one when the current exercise is done. */
 export function addToday(ids: string[]) {
@@ -126,12 +127,83 @@ export function finished(active: Active): Session {
   return { ...session, end: Date.now(), items: active.items.filter((i) => i.sets.length) }
 }
 
+const keep = (session: Session) => update('sessions', (all) => [...all.filter((s) => s.id !== session.id), session].sort((a, b) => a.start - b.start))
+
 export function finish(session: Session) {
-  update('sessions', (all) => [...all, session].sort((a, b) => a.start - b.start))
+  keep(session)
   update('active', () => null)
 }
 
-export const backup = () => JSON.stringify({ app: 'gimnasio', version: 1, date: new Date().toISOString(), ...state, active: null })
+export function removeSession(id: string) {
+  update('sessions', (all) => all.filter((s) => s.id !== id))
+  if (state.draft?.session.id === id) update('draft', () => null)
+}
+
+/** The sets an exercise asked for at some moment, with what was known then. */
+export function fill(plan: PlanItem, at: number): SetLog[] {
+  const before = state.sessions.filter((s) => s.start < at)
+  const last = lastSets(before, plan.ex)
+  const later = last ? undefined : history(state.sessions, plan.ex)[0]?.sets
+  if (later) return structuredClone(later)
+  const { kg, goal } = advise(plan, last, before.at(-1)?.back)
+  return goal.map((n) => ({ kg, n }))
+}
+
+/** A start on that date, not in the future and not the same as another workout. */
+export function startOn(date: string, minutes: number, clock = '12:00', own?: string) {
+  let start = Math.max(Date.parse(`${date}T00:00`), Math.min(Date.parse(`${date}T${clock}`), Date.now() - minutes * 60_000))
+  while (state.sessions.some((s) => s.start === start && s.id !== own)) start += 60_000
+  return start
+}
+
+export const isNew = (key: string) => key.startsWith('nuevo/')
+
+/** The draft has something that would be lost. */
+export function unsaved() {
+  const { draft, sessions } = state
+  if (!draft) return false
+  return isNew(draft.key) || JSON.stringify(draft.session) !== JSON.stringify(sessions.find((s) => s.id === draft.key))
+}
+
+/** Opens a workout in the editor. A past one starts with what its day asked for. False: that workout does not exist. */
+export function openDraft(key: string) {
+  if (state.draft?.key === key) return true
+  let session = structuredClone(state.sessions.find((s) => s.id === key))
+  if (isNew(key)) {
+    const [, dayId, asked = ''] = key.split('/')
+    const day = state.days.find((d) => d.id === dayId) ?? FREE
+    const today = localDay(Date.now())
+    const date = /^\d{4}-\d\d-\d\d$/.test(asked) && Date.parse(`${asked}T12:00`) && asked < today ? asked : today
+    const minutes = Math.round(estimate(day) / 300) * 5 || 60
+    const start = startOn(date, minutes)
+    session = {
+      id: Date.now().toString(36),
+      dayId: day.id,
+      dayName: day.name,
+      color: Math.max(0, state.days.indexOf(day)),
+      start,
+      end: start + minutes * 60_000,
+      items: day.items.map((plan) => ({ plan: structuredClone(plan), sets: fill(plan, start) })),
+    }
+  }
+  if (!session) return false
+  update('draft', () => ({ key, session: session! }))
+  return true
+}
+
+/** The draft without empty sets, nor exercises without sets. */
+export const cleaned = (session: Session): Session => ({
+  ...session,
+  items: session.items.map((i) => ({ ...i, sets: i.sets.filter((s) => s.n > 0) })).filter((i) => i.sets.length),
+})
+
+export function saveDraft() {
+  if (!state.draft) return
+  keep(cleaned(state.draft.session))
+  update('draft', () => null)
+}
+
+export const backup = () => JSON.stringify({ app: 'gimnasio', version: 1, date: new Date().toISOString(), ...state, active: null, draft: null })
 
 /** Reads a backup. Throws when the file is something else. */
 export function parseBackup(text: string): State {
@@ -146,7 +218,7 @@ export function parseBackup(text: string): State {
     Array.isArray(data.body)
   if (!ok) throw new Error('Este archivo no es una copia de la app.')
   const base = empty()
-  return { prefs: { ...base.prefs, ...data.prefs, saved: '', extra: true }, days: data.days, sessions: data.sessions, body: data.body, notes: data.notes ?? {}, active: null }
+  return { prefs: { ...base.prefs, ...data.prefs, saved: '', extra: true }, days: data.days, sessions: data.sessions, body: data.body, notes: data.notes ?? {}, active: null, draft: null }
 }
 
 export function restore(next: State) {

@@ -63,6 +63,13 @@ export interface Active extends Session {
   rest: Rest | null
 }
 
+/** A saved workout being corrected, or a past one being added, until it is saved. */
+export interface Draft {
+  /** The address of the editor: the id of the workout, or `nuevo/<day>/<date>`. */
+  key: string
+  session: Session
+}
+
 export interface BodyEntry {
   /** Local date, YYYY-MM-DD. */
   d: string
@@ -85,6 +92,7 @@ export interface State {
   days: Day[]
   sessions: Session[]
   active: Active | null
+  draft: Draft | null
   body: BodyEntry[]
   /** Own notes per exercise, such as the height of the seat. */
   notes: Record<string, string>

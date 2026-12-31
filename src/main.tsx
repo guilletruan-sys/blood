@@ -6,6 +6,8 @@ import { loadCatalog } from './catalog'
 import { go, useRoute } from './router'
 import { beep } from './sound'
 import { failed, update, useStore } from './store'
+import { EditPage } from './ui/edit'
+import { History } from './ui/history'
 import { Home } from './ui/home'
 import { Icon } from './ui/kit'
 import { ExercisePage, Library } from './ui/library'
@@ -13,6 +15,7 @@ import { Progress, SessionPage } from './ui/progress'
 import { DayPage, Routine } from './ui/routine'
 import { Settings } from './ui/settings'
 import { Workout } from './ui/workout'
+import { keepFresh, useReady } from './updates'
 
 const TABS = [
   ['', 'today', 'Hoy'],
@@ -21,11 +24,14 @@ const TABS = [
   ['rutina', 'plan', 'Rutina'],
 ] as const
 
-const PARENT: Record<string, string> = { ejercicio: 'ejercicios', sesion: 'progreso', ajustes: '' }
+const PARENT: Record<string, string> = { ejercicio: 'ejercicios', sesion: 'progreso', historial: 'progreso', ajustes: '' }
 
 function App() {
-  const [page = '', id, more] = useRoute()
+  const route = useRoute()
+  const [page = '', id, more] = route
+  const rest = route.slice(1).join('/')
   const { active } = useStore()
+  const ready = useReady()
   const [loaded, setLoaded] = useState<'wait' | 'yes' | 'no'>('wait')
 
   const load = () => {
@@ -74,15 +80,22 @@ function App() {
           No se puede guardar en este dispositivo. Libera espacio o sal del modo privado.
         </p>
       )}
+      {ready && page !== 'entreno' && page !== 'editar' && (
+        <button class="fresh" onClick={() => location.reload()}>
+          Hay una versión nueva <b>Actualizar</b>
+        </button>
+      )}
       {page === '' && <Home />}
       {page === 'entreno' && <Workout />}
       {page === 'ejercicios' && <Library key={id} day={id} />}
       {page === 'ejercicio' && id && <ExercisePage key={id} id={id} day={more} />}
       {page === 'progreso' && <Progress />}
       {page === 'sesion' && id && <SessionPage key={id} id={id} />}
+      {page === 'historial' && <History />}
+      {page === 'editar' && id && <EditPage key={rest} id={rest} />}
       {page === 'rutina' && (id ? <DayPage key={id} id={id} /> : <Routine />)}
       {page === 'ajustes' && <Settings />}
-      {page !== 'entreno' && (
+      {page !== 'entreno' && page !== 'editar' && (
         <nav class="tabs glass" aria-label="Secciones">
           {TABS.map(([path, icon, text]) => (
             <button key={path} aria-current={tab === path ? 'page' : undefined} onClick={() => go(`/${path}`)}>
@@ -98,6 +111,4 @@ function App() {
 
 render(<App />, document.getElementById('app')!)
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch((error) => console.error('Sin modo offline', error))
-}
+void keepFresh()

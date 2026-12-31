@@ -27,6 +27,7 @@ function serviceWorker(): Plugin {
 export default defineConfig({
   // Relative addresses, so that the app also works in a folder of a site.
   base: './',
+  define: { 'import.meta.env.BUILT': JSON.stringify(new Date().toISOString()) },
   plugins: [serviceWorker()],
   build: { chunkSizeWarningLimit: 800 },
 })

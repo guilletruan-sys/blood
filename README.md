@@ -25,7 +25,8 @@ npm run logo     # vuelve a dibujar el logo y los iconos (necesita Google Chrome
 | `src/data/*.txt` | Nombres y errores en español, y movimiento y material de cada ejercicio (`grupos.txt`). Se editan a mano |
 | `src/store.ts` | Datos guardados en el navegador (`localStorage`) y copias de seguridad |
 | `src/sw.js` | Funcionamiento sin conexión |
-| `src/ui/` | Pantallas |
+| `src/updates.ts` | Paso a una versión nueva: sola al abrir la app, o con un aviso si la estás usando |
+| `src/ui/` | Pantallas. `history.tsx` es el historial y `edit.tsx`, el editor de entrenos pasados |
 | `src/style.css` | Todo el aspecto: colores y medidas arriba del archivo |
 | `src/player/` | Reproductor 3D de TalktoFit. `index.ts` está modificado: luz para fondo oscuro (`rim`) y encuadre (`focus`, `near`) |
 | `public/data/` | Modelos y animaciones de TalktoFit 3D Exercises 2.4.1 |

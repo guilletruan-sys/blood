@@ -5,14 +5,23 @@ const MODELS = 'modelos-2.4.1-a'
 const FILES = __FILES__
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(SHELL).then((cache) => cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' })))))
+  event.waitUntil(
+    caches
+      .open(SHELL)
+      .then((cache) => cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' }))))
+      // It does not wait for the windows with the old version to close. An installed app may never close.
+      .then(() => self.skipWaiting()),
+  )
 })
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
-      for (const name of await caches.keys()) {
-        if ((name.startsWith('app-') && name !== SHELL) || (name.startsWith('modelos-') && name !== MODELS)) await caches.delete(name)
+      const names = await caches.keys()
+      // The version before this one stays, for the windows that still have it open.
+      const before = names.filter((name) => name.startsWith('app-') && name !== SHELL).at(-1)
+      for (const name of names) {
+        if ((name.startsWith('app-') && name !== SHELL && name !== before) || (name.startsWith('modelos-') && name !== MODELS)) await caches.delete(name)
       }
       await self.clients.claim()
     })(),
@@ -32,7 +41,7 @@ async function fromShell(request) {
   const cache = await caches.open(SHELL)
   const home = request.mode === 'navigate' && /\/(index\.html)?$/.test(new URL(request.url).pathname)
   const hit = await cache.match(home ? './' : request, { ignoreSearch: true, ignoreVary: true })
-  return hit ?? fetch(request)
+  return hit ?? (await caches.match(request, { ignoreSearch: true, ignoreVary: true })) ?? fetch(request)
 }
 
 async function fromModels(request) {

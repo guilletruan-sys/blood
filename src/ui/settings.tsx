@@ -5,6 +5,7 @@ import type { State } from '../model'
 import type { Sex } from '../player/asset'
 import { back } from '../router'
 import { backup, parseBackup, restore, update, useStore } from '../store'
+import { checkNow } from '../updates'
 import { Offline } from './home'
 import { Choice, Icon, Logo, Sheet } from './kit'
 
@@ -13,6 +14,7 @@ export function Settings() {
   const file = useRef<HTMLInputElement>(null)
   const [incoming, setIncoming] = useState<State | null>(null)
   const [message, setMessage] = useState('')
+  const [fresh, setFresh] = useState('')
 
   async function save() {
     const name = `blood-${localDay(Date.now())}.json`
@@ -92,7 +94,24 @@ export function Settings() {
           <a href="https://github.com/devteamdrew/gym3d">gym3d</a>, de devteamdrew (<a href={`${DATA}/equipment/gym3d-LICENSE.txt`}>licencia MIT</a>). Esta app orienta, pero no sustituye a un médico ni a un fisioterapeuta.
         </p>
       </section>
-      <Logo />
+      <section class="about">
+        <Logo />
+        <p class="hint">Versión del {new Date(import.meta.env.BUILT).toLocaleString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' })}</p>
+        <button
+          class="text"
+          onClick={async () => {
+            setFresh('Buscando…')
+            setFresh(await checkNow())
+          }}
+        >
+          Buscar una versión nueva
+        </button>
+        {fresh && (
+          <p class="hint" role="status">
+            {fresh}
+          </p>
+        )}
+      </section>
       {incoming && (
         <Sheet title="Recuperar copia" onClose={() => setIncoming(null)}>
           <p>

@@ -95,7 +95,7 @@ function Start({ active }: { active: Active }) {
       </header>
       <h1>¿Por dónde empiezas?</h1>
       <p class="hint">Marca uno o varios. Luego puedes añadir más con el botón + de abajo.</p>
-      <Picker onAdd={addToday} />
+      <Picker taken={[]} onAdd={addToday} />
     </main>
   )
 }
@@ -286,6 +286,7 @@ function Running({ active }: { active: Active }) {
             </button>
           )}
           <Picker
+            taken={active.items.map((i) => i.plan.ex)}
             onAdd={(ids) => {
               addToday(ids)
               setPanel(null)

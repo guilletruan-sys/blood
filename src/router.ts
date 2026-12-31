@@ -7,6 +7,9 @@ export const asked = () => read()[0] ?? ''
 
 export const go = (path: string) => void (location.hash = path)
 
+/** Goes to a page that takes the place of this one, so that going back does not return here. */
+export const goInstead = (path: string) => location.replace(`#${path}`)
+
 export const back = (fallback: string) => (history.length > 1 ? history.back() : go(fallback))
 
 export function useRoute() {

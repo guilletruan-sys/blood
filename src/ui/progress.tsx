@@ -2,9 +2,10 @@ import { useState } from 'preact/hooks'
 import { muscle, nameOf } from '../catalog'
 import { change, covered, curve, DAY, effort, MAIN, muscleSets, num, plannedSets, records, strength } from '../coach'
 import { back, go } from '../router'
-import { update, useStore } from '../store'
+import { removeSession, useStore } from '../store'
 import { Bars, LineChart } from './charts'
-import { BodyMap, Icon, letterOf, longDate, Mini, setsText } from './kit'
+import { SessionRows } from './history'
+import { BodyMap, Icon, longDate, Mini, setsText } from './kit'
 import { Weigh } from './home'
 
 const signed = (n: number, unit: string) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${num(Math.abs(n))} ${unit}`
@@ -43,6 +44,13 @@ export function Progress() {
           <summary>Series por músculo</summary>
           <Bars rows={MAIN.map((m) => ({ name: muscle(m), v: sets.get(m)!, goal: planned.get(m)! }))} />
         </details>
+      </section>
+      <section>
+        <h2 class="head">Entrenos</h2>
+        {sessions.length > 0 && <SessionRows sessions={sessions.slice(-3)} />}
+        <button class="big quiet" onClick={() => go('/historial')}>
+          <Icon name="dates" /> {sessions.length ? 'Ver historial' : 'Añadir un entreno pasado'}
+        </button>
       </section>
       <section>
         <h2 class="head">Últimas 4 semanas</h2>
@@ -97,25 +105,6 @@ export function Progress() {
         )}
       </section>
 
-      {sessions.length > 0 && (
-          <section>
-            <h2 class="head">Entrenos</h2>
-            <ul class="rows">
-              {[...sessions].reverse().map((s) => (
-                <li key={s.id}>
-                  <button onClick={() => go(`/sesion/${s.id}`)}>
-                    <i class="badge">{letterOf(s.dayName)}</i>
-                    <b>{s.dayName}</b>
-                    <span>
-                      {longDate(s.start)}, {s.items.reduce((n, i) => n + i.sets.length, 0)} series
-                    </span>
-                    <Icon name="next" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-      )}
       {weighing && <Weigh onClose={() => setWeighing(false)} />}
     </main>
   )
@@ -130,8 +119,8 @@ export function SessionPage({ id }: { id: string }) {
     return (
       <main class="page">
         <p>Ese entreno ya no existe.</p>
-        <button class="big" onClick={() => go('/progreso')}>
-          Ver progreso
+        <button class="big" onClick={() => go('/historial')}>
+          Ver historial
         </button>
       </main>
     )
@@ -140,10 +129,13 @@ export function SessionPage({ id }: { id: string }) {
   return (
     <main class="page">
       <header class="top">
-        <button class="round glass" onClick={() => back('/progreso')} aria-label="Volver">
+        <button class="round glass" onClick={() => back('/historial')} aria-label="Volver">
           <Icon name="back" />
         </button>
         <h1>{s.dayName}</h1>
+        <button class="pill glass" onClick={() => go(`/editar/${s.id}`)}>
+          Editar
+        </button>
       </header>
       <p class="hint">
         {longDate(s.start)}, {Math.max(1, Math.round((s.end - s.start) / 60_000))} min
@@ -175,8 +167,8 @@ export function SessionPage({ id }: { id: string }) {
         class="text danger"
         onClick={() => {
           if (!sure) return setSure(true)
-          update('sessions', (all) => all.filter((x) => x.id !== id))
-          go('/progreso')
+          removeSession(id)
+          go('/historial')
         }}
       >
         {sure ? 'Sí, borrar este entreno' : 'Borrar entreno'}

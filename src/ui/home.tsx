@@ -9,11 +9,10 @@ import { go } from '../router'
 import { unlock } from '../sound'
 import { start, state, swapInRoutine, update, useStore } from '../store'
 import { Spark } from './charts'
+import { Unsaved, useDates, Week } from './history'
 import { ago, BodyMap, clock, Icon, letterOf, longDate, Mini, parse, Sheet, useNow } from './kit'
 import { Stage } from './stage'
 import { SwapSheet } from './swap'
-
-const WEEK = ['L', 'M', 'X', 'J', 'V', 'S', 'D']
 
 export function Home() {
   const { days, sessions, active, prefs, body } = useStore()
@@ -25,6 +24,7 @@ export function Home() {
   const [chosen, setChosen] = useState(active?.dayId ?? extra?.id ?? next?.id ?? FREE.id)
   const [weighing, setWeighing] = useState(false)
   const [swapping, setSwapping] = useState<string | null>(null)
+  const dates = useDates()
   const deck = [...core(days), ...days.filter((d) => d.extra), FREE]
   const front = deck.find((d) => d.id === chosen) ?? next ?? FREE
   const day: Day = active ? { ...front, name: active.dayName, items: active.items.map((i) => i.plan) } : front
@@ -37,7 +37,9 @@ export function Home() {
     <main class="page home">
       <header class="top">
         <div>
-          <p>{longDate(now)}</p>
+          <button class="today" onClick={() => go('/historial')} aria-label={`${longDate(now)}. Ver historial`}>
+            {longDate(now)} <Icon name="dates" />
+          </button>
           <h1>
             {active
               ? 'Entreno en marcha'
@@ -56,7 +58,8 @@ export function Home() {
         </button>
       </header>
 
-      <Week />
+      <Week onOpen={dates.open} />
+      <Unsaved />
 
       {active && !shown.length && (
         <button class="big light" onClick={() => go('/entreno')}>
@@ -117,29 +120,9 @@ export function Home() {
         />
       )}
       {weighing && <Weigh onClose={() => setWeighing(false)} />}
+      {dates.sheet}
       {!prefs.sex && <Welcome />}
     </main>
-  )
-}
-
-/** The seven days of this week, with the letter of what was trained. */
-function Week() {
-  const { sessions, days } = useStore()
-  const from = monday(Date.now())
-  const date = (n: number) => new Date(new Date(from).setDate(new Date(from).getDate() + n)).getTime()
-  const week = sessions.filter((s) => s.start >= from)
-  return (
-    <ol class="week" aria-label={`Esta semana: ${week.length} ${week.length === 1 ? 'entreno' : 'entrenos'}. Tu rutina tiene ${core(days).length} días`}>
-      {WEEK.map((name, n) => {
-        const s = week.find((x) => localDay(x.start) === localDay(date(n)))
-        return (
-          <li key={name} data-done={s ? true : undefined} data-today={localDay(date(n)) === localDay(Date.now()) || undefined}>
-            <span>{name}</span>
-            <b>{s ? letterOf(s.dayName) : new Date(date(n)).getDate()}</b>
-          </li>
-        )
-      })}
-    </ol>
   )
 }
 
