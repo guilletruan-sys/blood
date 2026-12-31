@@ -62,6 +62,10 @@ h1, h2 { text-wrap: balance }
 .logo { display: block; width: 116px; height: auto; margin: 10px auto 4px }
 .sheet .logo { width: 142px; margin: 0 }
 .cue { padding: 13px 16px; background: var(--s2); border-radius: 16px; font-size: 15px }
+.steps { display: grid; gap: 8px; counter-reset: step }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 26px 1fr }
+.steps li::before { content: counter(step); font-weight: 680; color: var(--soft) }
+.copied { overflow-x: auto; font-size: 13px; user-select: text; -webkit-user-select: text }
 .cue.warn { display: flex; gap: 12px; background: rgb(245 193 97 / 0.12) }
 .cue.warn .icon { color: var(--amber) }
 
@@ -145,7 +149,7 @@ select { appearance: none; padding-right: 44px; background: var(--s2) url("data:
 .week [data-today] b { box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink) }
 .week [data-done] b { background: var(--glow); color: var(--coal); font-size: 17px; font-weight: 720; font-stretch: 116% }
 .week [data-done][data-today] b { box-shadow: 0 0 0 2.5px var(--bg), 0 0 0 4px var(--ink) }
-.today { display: inline-flex; align-items: center; gap: 7px; margin: -13px 0; padding: 13px 0; color: var(--soft); font-size: 14.5px }
+.today { display: inline-flex; align-items: center; gap: 7px; text-align: left; margin: -13px 0; padding: 13px 0; color: var(--soft); font-size: 14.5px }
 .today .icon { width: 18px; height: 18px }
 
 /* History and editor */

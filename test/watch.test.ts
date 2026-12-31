@@ -24,6 +24,12 @@ describe('the text of the shortcut', () => {
     for (const [kcal, km] of [['212.417', '4,246.215 m'], ['212,4 kcal', '4,25 km'], ['889 kJ', '2.64 mi'], ['212,4', '4246']])
       expect(readWatch(text(`2027-01-12T09:00:00Z;2027-01-12T09:50:00Z;Walking;${kcal};${km}`))![0].km, km).toBe(4.25)
   })
+  it('is read with the dates of the iPhone too', () => {
+    const start = new Date(2027, 0, 12, 9, 5).getTime()
+    for (const [from, to] of [['12 ene 2027, 9:05', '12 ene 2027, 9:55'], ['12/1/27, 9:05', '12/1/27, 9:55'], ['12 de enero de 2027, 9:05:00', '12 de enero de 2027, 9:55:00'], ['12/01/2027 9:05 a. m.', '12/01/2027 9:55 a. m.']])
+      expect(readWatch(text(`${from};${to};Walking;;`))![0], from).toMatchObject({ start, end: start + 3_000_000 })
+    expect(readWatch(text('12 ene 2027, 7:05 p. m.;12 ene 2027, 7:55 p. m.;Walking;;'))![0].start).toBe(new Date(2027, 0, 12, 19, 5).getTime())
+  })
   it('may have blanks, and lines that say nothing are left out', () => {
     const [one, ...more] = readWatch(`${text(lift, '', 'nada', ';;;;')}\r\n`)!
     expect(one).toMatchObject({ kcal: 398, km: undefined })

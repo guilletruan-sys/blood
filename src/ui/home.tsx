@@ -54,6 +54,7 @@ export function Home() {
           </h1>
           {full && !active && !trained && <p>{extra ? 'Descansa o haz el día extra.' : 'Descansa, o entrena libre si te apetece.'}</p>}
         </div>
+        {!active && <WatchButton round />}
         <button class="round glass" onClick={() => go('/ajustes')} aria-label="Ajustes">
           <Icon name="gear" />
         </button>
@@ -105,7 +106,6 @@ export function Home() {
         <b>{weight ? <>{num(weight.kg!)} <small>kg</small></> : 'Apuntar'}</b>
         {weights.length > 1 ? <Spark values={weights.slice(-10).map((e) => e.kg!)} /> : <Icon name="plus" />}
       </button>
-      {prefs.watch && !active && <WatchButton tile />}
       <Offline />
 
       {swapping && (

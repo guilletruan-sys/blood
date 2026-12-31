@@ -55,7 +55,7 @@ Se instala una vez, desde el iPhone (hace falta iOS 26 o posterior):
 2. Abre [este enlace](https://guilletruan-sys.github.io/blood/Reloj%20a%20Blood.shortcut) en Safari, descarga el atajo, ábrelo y toca «Añadir atajo».
 3. Ejecútalo y acepta los permisos de Salud y del portapapeles.
 
-Después de entrenar, con el iPhone desbloqueado: ejecuta «Reloj a Blood», abre Blood y toca «Traer del reloj» en el historial.
+Después de entrenar, con el iPhone desbloqueado: ejecuta «Reloj a Blood», abre Blood, toca el icono del reloj, arriba en Hoy, y pega.
 
 Para montarlo a mano, estas son las acciones:
 

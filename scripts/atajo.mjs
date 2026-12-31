@@ -57,7 +57,7 @@ const rows = add('repeat.each', { GroupingIdentifier, WFControlFlowMode: 2 }, 'R
 const joined = add('text.combine', { WFTextSeparator: 'New Lines', text: attach(rows) }, 'Combined Text')
 const all = add('gettext', { WFTextActionText: text('blood-reloj\n', joined) }, 'Text')
 add('setclipboard', { WFInput: attach(all) })
-add('notification', { WFNotificationActionTitle: 'Entrenos copiados', WFNotificationActionBody: text('Abre Blood y toca «Traer del reloj».'), WFNotificationActionSound: false })
+add('notification', { WFNotificationActionTitle: 'Entrenos copiados', WFNotificationActionBody: text('Abre Blood, toca el reloj de arriba y pega.'), WFNotificationActionSound: false })
 
 const shortcut = {
   WFWorkflowActions: actions,
@@ -78,7 +78,15 @@ try {
   const [json, plain] = [join(folder, 'atajo.json'), join(folder, `${NAME}.shortcut`)]
   writeFileSync(json, JSON.stringify(shortcut))
   execFileSync('plutil', ['-convert', 'binary1', '-o', plain, json])
-  execFileSync('shortcuts', ['sign', '--mode', 'anyone', '--input', plain, '--output', `public/${NAME}.shortcut`], { stdio: ['ignore', 'inherit', 'pipe'] })
+  // Signing asks a server of Apple, and now and then it fails once.
+  for (let left = 3; left; left--) {
+    try {
+      execFileSync('shortcuts', ['sign', '--mode', 'anyone', '--input', plain, '--output', `public/${NAME}.shortcut`], { stdio: ['ignore', 'inherit', 'pipe'] })
+      break
+    } catch (error) {
+      if (left === 1) throw error
+    }
+  }
   console.log(`public/${NAME}.shortcut`)
 } finally {
   rmSync(folder, { recursive: true })

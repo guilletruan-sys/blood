@@ -1,56 +1,84 @@
 import { useState } from 'preact/hooks'
 import { nameOf } from '../catalog'
 import { num } from '../coach'
-import { state, update } from '../store'
+import { state as store, update } from '../store'
 import { match, readWatch, type Found, type Match } from '../watch'
 import { Icon, longDate, Mini, Sheet } from './kit'
 
-/** Reads what the shortcut copied. Safari shows its own button to paste. */
-const pasted = () => navigator.clipboard?.readText?.().catch(() => '') ?? Promise.resolve('')
-
 /** Brings the workouts of the Apple Watch. */
-export function WatchButton({ tile }: { tile?: boolean }) {
-  const [text, setText] = useState<string | null>(null)
-  const read = async () => setText(await pasted())
+export function WatchButton({ round }: { round?: boolean }) {
+  const [open, setOpen] = useState(false)
   return (
     <>
-      {tile ? (
-        <button class="box tile" onClick={read}>
-          <span>Apple Watch</span>
-          <b>Traer del reloj</b>
+      {round ? (
+        <button class="round glass" onClick={() => setOpen(true)} aria-label="Traer del reloj">
           <Icon name="watch" />
         </button>
       ) : (
-        <button class="big quiet" onClick={read}>
+        <button class="big quiet" onClick={() => setOpen(true)}>
           <Icon name="watch" /> Traer del reloj
         </button>
       )}
-      {text !== null && (
-        <Sheet title="Traer del reloj" onClose={() => setText(null)}>
-          <Import key={text} text={text} onText={setText} onClose={() => setText(null)} />
+      {open && (
+        <Sheet title="Traer del reloj" onClose={() => setOpen(false)}>
+          <Import onClose={() => setOpen(false)} />
         </Sheet>
       )}
     </>
   )
 }
 
-function Import({ text, onText, onClose }: { text: string; onText: (text: string) => void; onClose: () => void }) {
-  const [found] = useState(() => readWatch(text))
-  if (found) return <Choose found={found} onClose={onClose} />
+function Import({ onClose }: { onClose: () => void }) {
+  const [text, setText] = useState<string | null>(null)
+  const [state, setState] = useState<'' | 'asking' | 'refused'>('')
+  const found = text === null ? null : readWatch(text)
+  if (found?.length) return <Choose found={found} onClose={onClose} />
+
+  // Safari does not give what is copied until its own small button is touched.
+  async function paste() {
+    setState('asking')
+    try {
+      setText(await navigator.clipboard.readText())
+      setState('')
+    } catch {
+      setState('refused')
+    }
+  }
+  const lines = text?.trim().split('\n').length ?? 0
   return (
     <>
-      <p>En el iPhone, ejecuta el atajo «Reloj a Blood». Cuando avise de que ha copiado los entrenos, vuelve aquí y pega.</p>
-      {text.trim() && (
-        <p class="cue" role="alert">
-          Lo que hay copiado no son entrenos del atajo.
-        </p>
-      )}
-      <button class="big light" onClick={async () => onText(await pasted())}>
-        Pegar
+      <ol class="steps">
+        <li>Ejecuta el atajo «Reloj a Blood» en el iPhone.</li>
+        <li>Vuelve aquí y toca Pegar. El iPhone saca otro «Pegar» pequeño: tócalo también.</li>
+      </ol>
+      <div role="alert">
+        {state === 'refused' && <p class="cue">El iPhone no ha dejado leer lo copiado. Mantén pulsado el recuadro de abajo y elige Pegar.</p>}
+        {text !== null && !state && (
+          <p class="cue">
+            {!text.trim()
+              ? 'No hay nada copiado. Ejecuta antes el atajo.'
+              : !found
+                ? 'Lo que hay copiado no son entrenos del atajo. Ejecútalo y vuelve sin copiar otra cosa.'
+                : lines < 2
+                  ? 'El atajo no ha encontrado ningún entreno. Mira en la app Salud, en tu perfil, Apps, que Actions pueda leer los entrenos.'
+                  : 'Blood no entiende lo que ha copiado el atajo:'}
+          </p>
+        )}
+        {found && lines > 1 && <pre class="cue copied">{text!.trim().slice(0, 600)}</pre>}
+      </div>
+      <button class="big light" onClick={paste}>
+        {state === 'asking' ? 'Toca el «Pegar» pequeño' : 'Pegar'}
       </button>
       <label class="field">
         <span>O pégalo aquí</span>
-        <textarea rows={2} autoComplete="off" onInput={(e) => readWatch(e.currentTarget.value) && onText(e.currentTarget.value)} />
+        <textarea
+          rows={2}
+          autoComplete="off"
+          onInput={(e) => {
+            setState('')
+            setText(e.currentTarget.value)
+          }}
+        />
       </label>
       <p class="hint">
         ¿Es la primera vez? <a href="https://github.com/guilletruan-sys/blood#apple-watch">Cómo instalar el atajo</a>
@@ -63,8 +91,8 @@ const about = ({ found }: Match) =>
   [`${Math.max(1, Math.round((found.end - found.start) / 60_000))} min`, found.kcal && `${num(found.kcal, 0)} kcal`, found.km && `${num(found.km)} km`].filter(Boolean).join(', ')
 
 function Choose({ found, onClose }: { found: Found[]; onClose: () => void }) {
-  const [{ list }] = useState(() => match(found, state.sessions))
-  const seen = state.prefs.watch ?? 0
+  const [{ list }] = useState(() => match(found, store.sessions))
+  const seen = store.prefs.watch ?? 0
   const fit = list.filter((m) => m.kind === 'new' || m.kind === 'join')
   // One deleted before, or left out, does not come back by itself.
   const [off, setOff] = useState(() => fit.filter((m) => m.kind === 'new' && m.found.start <= seen).map((m) => m.found.start))
@@ -76,7 +104,7 @@ function Choose({ found, onClose }: { found: Found[]; onClose: () => void }) {
   function save() {
     const { sessions } = match(
       chosen.map((m) => m.found),
-      state.sessions,
+      store.sessions,
     )
     update('sessions', () => sessions)
     update('prefs', (p) => void (p.watch = Math.max(seen, ...found.map((f) => f.start))))

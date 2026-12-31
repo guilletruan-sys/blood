@@ -46,13 +46,24 @@ function distance(text?: string) {
   return Math.round(km * 100) / 100 || undefined
 }
 
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+
+/** A moment as the shortcut writes it, or as the iPhone does in Spanish when it leaves the format out: 31 dic 2026, 9:05. */
+function moment(text = '') {
+  const iso = Date.parse(text)
+  if (/^\d{4}-/.test(text) && iso) return iso
+  const [, d, m, y, h, min, late] = text.match(/(\d{1,2})(?:\/| (?:de )?)(\d{1,2}|[a-z]{3,})\.?(?:\/| (?:de )?)(\d{2,4})\D+?(\d{1,2}):(\d{2})(?::\d{2})?\s*(p)?/i) ?? []
+  const month = /^\d/.test(m ?? '') ? Number(m) - 1 : MONTHS.indexOf(m?.slice(0, 3).toLowerCase())
+  return d && month >= 0 ? new Date(Number(y) + (y.length < 3 ? 2000 : 0), month, Number(d), (Number(h) % (late ? 12 : 24)) + (late ? 12 : 0), Number(min)).getTime() : NaN
+}
+
 /** The workouts in the text of the shortcut, oldest first, or null when it is some other text. */
 export function readWatch(text: string): Found[] | null {
   const [title, ...lines] = text.trim().split(/\r?\n/)
   if (title.trim() !== TITLE) return null
   const all = lines.flatMap((line) => {
     const [from, to, type = '', kcal, km] = line.split(';').map((part) => part.trim())
-    const [start, end] = [Date.parse(from), Date.parse(to)]
+    const [start, end] = [moment(from), moment(to)]
     return start && end > start ? [{ start, end, type, kcal: energy(kcal), km: distance(km) }] : []
   })
   all.sort((a, b) => a.start - b.start)
