@@ -50,8 +50,11 @@ export const lasted = (s: Session) =>
 /** What was done, in short: 24 series, or 50 min. */
 export function amount(s: Session) {
   const sets = s.items.reduce((sum, i) => sum + i.sets.length, 0)
-  return onlyCardio(s) ? `${lasted(s)} min` : `${sets} ${sets === 1 ? 'serie' : 'series'}`
+  return onlyCardio(s) || !sets ? `${lasted(s)} min` : `${sets} ${sets === 1 ? 'serie' : 'series'}`
 }
+
+/** How the back was after the last workout with weights. A walk after it, or a workout of the watch, says nothing new. */
+export const backAfter = (sessions: Session[]) => sessions.findLast((s) => s.back !== undefined || (s.items.length > 0 && !onlyCardio(s)))?.back
 
 /** Sets of an exercise in every session that has it, oldest first. */
 export const history = (sessions: Session[], ex: string) =>

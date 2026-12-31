@@ -1,8 +1,8 @@
 import './setup'
-import { beforeEach, describe, expect, it } from 'vitest'
-import { amount, onlyCardio } from '../src/coach'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { amount, backAfter, onlyCardio } from '../src/coach'
 import type { Session } from '../src/model'
-import { state, update } from '../src/store'
+import { openDraft, removeSession, saveDraft, state, update } from '../src/store'
 import { match, measured, readWatch } from '../src/watch'
 
 const text = (...lines: string[]) => ['blood-reloj', ...lines].join('\n')
@@ -15,7 +15,11 @@ const gym = (start: number, end: number): Session => {
 }
 const kinds = (lines: string[], sessions: Session[]) => match(readWatch(text(...lines))!, sessions).list.map((m) => m.kind)
 
-beforeEach(() => update('sessions', () => []))
+beforeEach(() => {
+  vi.useFakeTimers()
+  vi.setSystemTime(at('2027-01-20T10:00:00+01:00'))
+  update('sessions', () => [])
+})
 
 describe('the text of the shortcut', () => {
   it('is read with the numbers in Spanish and in English', () => {
@@ -76,14 +80,37 @@ describe('the workouts of the watch', () => {
     // A walk at another time of the day is a walk.
     expect(kinds([lift, walk.replaceAll('01-12', '01-13')], [gym(at('2027-01-13T19:00:00+01:00'), at('2027-01-13T20:30:00+01:00'))])).toEqual(['join', 'new'])
   })
-  it('do not invent the exercises of weights, nor keep other types', () => {
+  it('keep the weights without inventing their exercises, and leave other types out', () => {
     const { list, sessions } = match(readWatch(text(lift, lift.replace('Traditional Strength Training', 'Yoga').replaceAll('01-13', '01-14')))!, [])
-    expect(list.map((m) => m.kind)).toEqual(['other', 'alone'])
-    expect(sessions).toEqual([])
+    expect(list.map((m) => m.kind)).toEqual(['other', 'new'])
+    expect(sessions).toHaveLength(1)
+    expect([sessions[0].dayName, sessions[0].items, amount(sessions[0]), measured(sessions[0]).kcal]).toEqual(['Pesas', [], '62 min', 398])
+    expect(kinds([lift], sessions)).toEqual(['known'])
+  })
+  it('get their exercises when the day is written down later', () => {
+    const { sessions } = match(readWatch(text(lift, walk.replaceAll('01-12', '01-13')))!, [])
+    update('sessions', () => sessions)
+    openDraft(`nuevo/${state.days[1].id}/2027-01-13`)
+    saveDraft()
+    expect(state.sessions).toHaveLength(2)
+    expect(state.sessions[1]).toMatchObject({ dayId: state.days[1].id, start: at('2027-01-13T19:02:00+01:00'), end: at('2027-01-13T20:04:00+01:00'), watch: [{ kcal: 398 }] })
+    expect(kinds([lift], state.sessions)).toEqual(['known'])
+  })
+  it('are not offered marked again after they are deleted', () => {
+    update('sessions', () => match(readWatch(text(lift))!, []).sessions)
+    removeSession(state.sessions[0].id)
+    expect(state.prefs.skipped).toEqual([at('2027-01-13T19:02:00+01:00')])
+  })
+  it('do not hide that the back hurt after the last weights', () => {
+    const sore = { ...gym(at('2027-01-11T19:00:00+01:00'), at('2027-01-11T20:00:00+01:00')), back: 2 as const }
+    const { sessions } = match(readWatch(text(walk, lift))!, [sore])
+    expect(sessions).toHaveLength(3)
+    expect(backAfter(sessions)).toBe(2)
+    expect(backAfter([...sessions, gym(at('2027-01-14T19:00:00+01:00'), at('2027-01-14T20:00:00+01:00'))])).toBeUndefined()
   })
   it('are known by their names in both languages', () => {
     for (const [type, ex] of [['Caminar', 'outdoor-walk'], ['Outdoor Run', 'long-run'], ['Ciclismo', 'steady-state-ride'], ['Rowing', 'steady-state-rowing-machine'], ['Stair Climbing', 'stair-climber'], ['Hiking', 'hiking'], ['Elliptical', 'elliptical']])
       expect(match(readWatch(text(walk.replace('Walking', type)))!, []).sessions[0]?.items[0].plan.ex, type).toBe(ex)
-    for (const type of ['Functional Strength Training', 'Core Training', 'High Intensity Interval Training', 'Entrenamiento de fuerza']) expect(kinds([walk.replace('Walking', type)], []), type).toEqual(['alone'])
+    for (const type of ['Functional Strength Training', 'Core Training', 'High Intensity Interval Training', 'Entrenamiento de fuerza']) expect(match(readWatch(text(walk.replace('Walking', type)))!, []).sessions[0]?.dayName, type).toBe('Pesas')
   })
 })

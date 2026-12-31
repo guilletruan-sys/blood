@@ -59,7 +59,7 @@ Después de entrenar, con el iPhone desbloqueado: ejecuta «Reloj a Blood», abr
 
 Para montarlo a mano, estas son las acciones:
 
-1. **Find Workout** (de Actions), con un límite de 30.
+1. **Find Workout** (de Actions), con un límite de 200. Si solo trae los de la última semana, añade el filtro «Start Date está en los últimos 365 días».
 2. **Repetir con cada**, sobre el resultado. Dentro, una acción **Texto** con cinco datos de «Elemento repetido» separados por `;`: inicio, fin, tipo, calorías activas y distancia. El inicio y el fin, con formato de fecha personalizado `yyyy-MM-dd'T'HH:mm:ssXXXXX`.
 3. **Combinar texto**, con «Resultados de repetición» y líneas nuevas.
 4. **Texto**: una primera línea que diga `blood-reloj`, y debajo el texto combinado.

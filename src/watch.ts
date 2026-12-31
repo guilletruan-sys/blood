@@ -74,8 +74,8 @@ export function readWatch(text: string): Found[] | null {
 
 export interface Match {
   found: Found
-  /** `new`: a workout is added. `join`: it completes one. `alone`: weights without a workout in Blood. */
-  kind: 'new' | 'join' | 'known' | 'alone' | 'other'
+  /** `new`: a workout is added. `join`: it completes one. */
+  kind: 'new' | 'join' | 'known' | 'other'
   /** The workout after the change. */
   session?: Session
 }
@@ -93,7 +93,7 @@ export function match(all: Found[], sessions: Session[]): { list: Match[]; sessi
     if (ex === undefined) return { found, kind: 'other' }
     if (next.some((s) => s.watch?.some((w) => w.start === found.start))) return { found, kind: 'known' }
     const { type: _type, ...log } = found
-    const own = next.filter((s) => s.items.length > 0 && localDay(s.start) === localDay(found.start))
+    const own = next.filter((s) => localDay(s.start) === localDay(found.start))
     const weights = own.filter((s) => !onlyCardio(s))
     const join = (s: Session) => {
       s.watch = [...(s.watch ?? []), log]
@@ -102,9 +102,15 @@ export function match(all: Found[], sessions: Session[]): { list: Match[]; sessi
       s.end = Math.max(...s.watch.map((w) => w.end))
       return { found, kind: 'join' as const, session: s }
     }
+    const add = (name: string, items: Session['items']): Match => {
+      const session: Session = { id: `reloj-${found.start.toString(36)}`, dayId: FREE.id, dayName: name, color: 0, start: found.start, end: found.end, items, watch: [log] }
+      next.push(session)
+      return { found, kind: 'new', session }
+    }
     if (!ex) {
       const s = weights.find((s) => near(s, found)) ?? weights.find((s) => !s.watch)
-      return s ? join(s) : { found, kind: 'alone' }
+      // The watch does not know the exercises. They can be added later.
+      return s ? join(s) : add('Pesas', [])
     }
     const inside = weights.find((s) => near(s, found) && s.items.some((i) => i.plan.unit === 'min'))
     if (inside) return join(inside)
@@ -113,18 +119,7 @@ export function match(all: Found[], sessions: Session[]): { list: Match[]; sessi
       same.items[0].sets = [{ kg: 0, n: minutes(found) }]
       return join(same)
     }
-    const session: Session = {
-      id: `reloj-${found.start.toString(36)}`,
-      dayId: FREE.id,
-      dayName: FREE.name,
-      color: 0,
-      start: found.start,
-      end: found.end,
-      items: [{ plan: structuredClone(known(ex)), sets: [{ kg: 0, n: minutes(found) }] }],
-      watch: [log],
-    }
-    next.push(session)
-    return { found, kind: 'new', session }
+    return add(FREE.name, [{ plan: structuredClone(known(ex)), sets: [{ kg: 0, n: minutes(found) }] }])
   }
   // Weights first: then it is clear which cardio was part of the same visit to the gym.
   const list = [...all].sort((a, b) => Number(Boolean(exerciseOf(a.type))) - Number(Boolean(exerciseOf(b.type)))).map(place)

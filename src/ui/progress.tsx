@@ -1,10 +1,10 @@
 import { useState } from 'preact/hooks'
 import { muscle, nameOf } from '../catalog'
-import { change, covered, curve, DAY, effort, lasted, MAIN, muscleSets, num, onlyCardio, plannedSets, records, strength } from '../coach'
+import { change, covered, curve, DAY, effort, lasted, localDay, MAIN, muscleSets, num, onlyCardio, plannedSets, records, strength } from '../coach'
 import { back, go } from '../router'
 import { removeSession, useStore } from '../store'
 import { Bars, LineChart } from './charts'
-import { SessionRows } from './history'
+import { DayRows, SessionRows } from './history'
 import { BodyMap, Icon, longDate, Mini, setsText } from './kit'
 import { Weigh } from './home'
 import { measured } from '../watch'
@@ -164,7 +164,13 @@ export function SessionPage({ id }: { id: string }) {
           )}
         </dl>
       )}
-      {!onlyCardio(s) && (
+      {!s.items.length && (
+        <>
+          <p>El reloj no sabe qué ejercicios hiciste. Si te acuerdas, elige qué fue y se completa con este tiempo.</p>
+          <DayRows date={localDay(s.start)} />
+        </>
+      )}
+      {s.items.length > 0 && !onlyCardio(s) && (
         <section class="box work">
           <h2>Lo que has trabajado</h2>
           <BodyMap levels={effort({ sessions: [s] })} label="Músculos trabajados" />

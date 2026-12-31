@@ -1,9 +1,9 @@
 import { useState } from 'preact/hooks'
 import { nameOf } from '../catalog'
 import { num } from '../coach'
-import { state as store, update } from '../store'
+import { skip, state as store, update } from '../store'
 import { match, readWatch, type Found, type Match } from '../watch'
-import { Icon, longDate, Mini, Sheet } from './kit'
+import { Icon, letterOf, longDate, Mini, Sheet } from './kit'
 
 /** Brings the workouts of the Apple Watch. */
 export function WatchButton({ round }: { round?: boolean }) {
@@ -87,19 +87,19 @@ function Import({ onClose }: { onClose: () => void }) {
   )
 }
 
+const fullDate = (time: number) => new Date(time).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })
+
 const about = ({ found }: Match) =>
   [`${Math.max(1, Math.round((found.end - found.start) / 60_000))} min`, found.kcal && `${num(found.kcal, 0)} kcal`, found.km && `${num(found.km)} km`].filter(Boolean).join(', ')
 
 function Choose({ found, onClose }: { found: Found[]; onClose: () => void }) {
   const [{ list }] = useState(() => match(found, store.sessions))
-  const seen = store.prefs.watch ?? 0
   const fit = list.filter((m) => m.kind === 'new' || m.kind === 'join')
-  // One deleted before, or left out, does not come back by itself.
-  const [off, setOff] = useState(() => fit.filter((m) => m.kind === 'new' && m.found.start <= seen).map((m) => m.found.start))
-  const alone = list.filter((m) => m.kind === 'alone')
-  const already = list.filter((m) => m.kind === 'known').length
+  const [off, setOff] = useState(() => (store.prefs.skipped ?? []).filter((start) => fit.some((m) => m.found.start === start)))
+  const already = list.length - fit.length - list.filter((m) => m.kind === 'other').length
   const other = [...new Set(list.filter((m) => m.kind === 'other').map((m) => m.found.type))]
   const chosen = fit.filter((m) => !off.includes(m.found.start))
+  const bare = fit.some((m) => !m.session!.items.length)
 
   function save() {
     const { sessions } = match(
@@ -107,24 +107,27 @@ function Choose({ found, onClose }: { found: Found[]; onClose: () => void }) {
       store.sessions,
     )
     update('sessions', () => sessions)
-    update('prefs', (p) => void (p.watch = Math.max(seen, ...found.map((f) => f.start))))
+    skip(off)
     onClose()
   }
 
   return (
     <>
-      {fit.length === 0 && <p>{already ? 'Todo lo del reloj ya está en Blood.' : 'No hay entrenos del reloj para añadir.'}</p>}
+      <p class="hint">
+        {found.length === 1 ? 'El atajo ha traído un entreno' : `El atajo ha traído ${found.length} entrenos`}, {found.length === 1 ? 'del' : 'desde el'} {fullDate(found[0].start)}.
+        {already > 0 && ` ${already === 1 ? 'Uno ya estaba' : `${already} ya estaban`} en Blood.`}
+      </p>
+      {bare && <p class="hint">El reloj no sabe qué ejercicios hiciste en las pesas. Se guardan con su tiempo y sus calorías, y puedes añadir los ejercicios después.</p>}
       {fit.length > 0 && (
         <ul class="rows">
           {fit.map((m) => {
             const on = !off.includes(m.found.start)
             const { items, dayName } = m.session!
-            const cardio = items.length === 1
             return (
               <li key={m.found.start}>
                 <button aria-pressed={on} onClick={() => setOff(on ? [...off, m.found.start] : off.filter((s) => s !== m.found.start))}>
-                  <Mini id={items[0].plan.ex} />
-                  <b>{cardio ? nameOf(items[0].plan.ex) : dayName}</b>
+                  {items.length ? <Mini id={items[0].plan.ex} /> : <i class="badge">{letterOf(dayName)}</i>}
+                  <b>{items.length === 1 ? nameOf(items[0].plan.ex) : dayName}</b>
                   <span>
                     {longDate(m.found.start)}, {about(m)}
                     {m.kind === 'join' && '. Completa el que ya apuntaste'}
@@ -138,19 +141,15 @@ function Choose({ found, onClose }: { found: Found[]; onClose: () => void }) {
           })}
         </ul>
       )}
-      {alone.length > 0 && (
-        <p class="hint">
-          Pesas sin apuntar en Blood: {alone.map((m) => `${longDate(m.found.start).toLowerCase()} (${about(m)})`).join('; ')}. El reloj no sabe qué ejercicios hiciste: toca ese día en el calendario, apúntalo y vuelve a traerlo.
-        </p>
-      )}
       {other.length > 0 && <p class="hint">Blood no guarda estos tipos: {other.join(', ')}.</p>}
-      {fit.length > 0 && already > 0 && <p class="hint">{already === 1 ? 'Otro ya estaba.' : `Otros ${already} ya estaban.`}</p>}
-      {fit.length > 0 && (
+      {fit.length > 0 ? (
         <div class="foot">
-          <button class="big light" disabled={!chosen.length} onClick={save}>
-            {chosen.length ? `Guardar ${chosen.length} ${chosen.length === 1 ? 'entreno' : 'entrenos'}` : 'Elige alguno'}
+          <button class="big light" onClick={save}>
+            {chosen.length ? `Guardar ${chosen.length} ${chosen.length === 1 ? 'entreno' : 'entrenos'}` : 'No guardar ninguno'}
           </button>
         </div>
+      ) : (
+        <p>{already ? 'No hay ninguno nuevo.' : 'No hay ninguno que añadir.'}</p>
       )}
     </>
   )

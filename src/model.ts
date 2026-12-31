@@ -94,8 +94,8 @@ export interface Prefs {
   saved: string
   /** The extra day was put in the routine once. It does not come back when it is deleted. */
   extra: boolean
-  /** Start of the newest workout seen of the watch. Older ones are not offered as new again. */
-  watch?: number
+  /** Starts of the workouts of the watch that were left out or deleted. They do not come back by themselves. */
+  skipped?: number[]
 }
 
 export interface State {

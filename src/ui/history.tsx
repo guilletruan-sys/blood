@@ -1,10 +1,10 @@
-import { useState } from 'preact/hooks'
+import { useEffect, useState } from 'preact/hooks'
 import { amount, DAY, localDay, monday } from '../coach'
 import type { Session } from '../model'
 import { FREE } from '../routine'
 import { back, go } from '../router'
 import { state, unsaved, useStore } from '../store'
-import { Icon, letterOf, longDate, Sheet } from './kit'
+import { Icon, letterOf, longDate, Sheet, shortDate } from './kit'
 import { WatchButton } from './watch'
 
 const WEEK = ['L', 'M', 'X', 'J', 'V', 'S', 'D']
@@ -46,25 +46,32 @@ export function useDates() {
 }
 
 function DateSheet({ date, onClose }: { date: string; onClose: () => void }) {
-  const { sessions, days } = state
+  const { sessions } = state
   const own = sessions.filter((s) => localDay(s.start) === date)
   return (
     <Sheet title={longDate(noon(date))} onClose={onClose}>
       {own.length > 0 && <SessionRows sessions={own} />}
       <p>{own.length ? 'Añade otro entreno de ese día:' : '¿Qué entrenaste? Elige un día y corrige lo que hiciste distinto.'}</p>
-      <ul class="rows">
-        {[...days, FREE].map((d) => (
-          <li key={d.id}>
-            <button onClick={() => go(`/editar/nuevo/${d.id}/${date}`)}>
-              <i class="badge">{letterOf(d.name)}</i>
-              <b>{d.name}</b>
-              <span>{d.id === FREE.id ? 'Elige tú los ejercicios' : d.focus || plural(d.items.length, 'ejercicio')}</span>
-              <Icon name="plus" />
-            </button>
-          </li>
-        ))}
-      </ul>
+      <DayRows date={date} />
     </Sheet>
+  )
+}
+
+/** The days of the routine, to write one down on a date. */
+export function DayRows({ date }: { date: string }) {
+  return (
+    <ul class="rows">
+      {[...state.days, FREE].map((d) => (
+        <li key={d.id}>
+          <button onClick={() => go(`/editar/nuevo/${d.id}/${date}`)}>
+            <i class="badge">{letterOf(d.name)}</i>
+            <b>{d.name}</b>
+            <span>{d.id === FREE.id ? 'Elige tú los ejercicios' : d.focus || plural(d.items.length, 'ejercicio')}</span>
+            <Icon name="plus" />
+          </button>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -89,18 +96,34 @@ function DateButton({ time, letter, onOpen }: { time: number; letter?: boolean; 
   )
 }
 
-/** The seven days of this week, with the letter of what was trained. */
+/** The seven days of a week, with the letter of what was trained. It goes back week by week. */
 export function Week({ onOpen }: { onOpen: (date: string) => void }) {
+  const [ago, setAgo] = useState(0)
   const from = new Date(monday(Date.now()))
+  const day = (n: number) => new Date(from.getFullYear(), from.getMonth(), from.getDate() - 7 * ago + n, 12).getTime()
   return (
-    <ol class="week" aria-label="Esta semana">
-      {WEEK.map((name, n) => (
-        <li key={name}>
-          <span aria-hidden="true">{name}</span>
-          <DateButton letter time={new Date(from.getFullYear(), from.getMonth(), from.getDate() + n, 12).getTime()} onOpen={onOpen} />
-        </li>
-      ))}
-    </ol>
+    <section class="weeks">
+      <header>
+        <h2 aria-live="polite">{ago === 0 ? 'Esta semana' : ago === 1 ? 'La semana pasada' : `${shortDate(day(0))} – ${shortDate(day(6))}`}</h2>
+        <button class="pill" onClick={() => go('/historial')}>
+          <Icon name="dates" /> Mes
+        </button>
+        <button class="round" onClick={() => setAgo(ago + 1)} aria-label="Semana anterior">
+          <Icon name="back" />
+        </button>
+        <button class="round" disabled={ago === 0} onClick={() => setAgo(ago - 1)} aria-label="Semana siguiente">
+          <Icon name="next" />
+        </button>
+      </header>
+      <ol class="week">
+        {WEEK.map((name, n) => (
+          <li key={name}>
+            <span aria-hidden="true">{name}</span>
+            <DateButton letter time={day(n)} onOpen={onOpen} />
+          </li>
+        ))}
+      </ol>
+    </section>
   )
 }
 
@@ -117,10 +140,14 @@ export function Unsaved() {
   )
 }
 
+const left = { ago: 0, at: 0 }
+
 export function History() {
   const { sessions } = useStore()
   const now = new Date()
-  const [ago, setAgo] = useState(0)
+  const [ago, setAgo] = useState(() => (left.at && Date.now() - left.at < 600_000 ? left.ago : 0))
+  // Coming back from a workout, the month is still the one that was on screen.
+  useEffect(() => () => void Object.assign(left, { ago, at: Date.now() }), [ago])
   const { open, ask, sheet } = useDates()
   const first = new Date(now.getFullYear(), now.getMonth() - ago, 1, 12)
   const [year, month] = [first.getFullYear(), first.getMonth()]

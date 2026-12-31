@@ -39,7 +39,7 @@ export function Home() {
       <header class="top">
         <div>
           <button class="today" onClick={() => go('/historial')} aria-label={`${longDate(now)}. Ver historial`}>
-            {longDate(now)} <Icon name="dates" />
+            {longDate(now)}
           </button>
           <h1>
             {active

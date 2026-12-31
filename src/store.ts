@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks'
-import { advise, estimate, history, lastSets, localDay } from './coach'
+import { advise, backAfter, estimate, history, lastSets, localDay, onlyCardio } from './coach'
 import type { Active, Day, PlanItem, Session, SetLog, State } from './model'
 import { planFor, swap } from './plan'
 import { defaultDays, extraDay, FREE } from './routine'
@@ -118,7 +118,7 @@ export function dropToday(at: number) {
   })
 }
 
-export const lastBack = () => state.sessions.at(-1)?.back
+export const lastBack = () => backAfter(state.sessions)
 export const adviceFor = (plan: PlanItem) => advise(plan, lastSets(state.sessions, plan.ex), lastBack())
 
 /** The workout without what was not done. */
@@ -135,8 +135,14 @@ export function finish(session: Session) {
 }
 
 export function removeSession(id: string) {
+  skip(state.sessions.find((s) => s.id === id)?.watch?.map((w) => w.start) ?? [])
   update('sessions', (all) => all.filter((s) => s.id !== id))
   if (state.draft?.session.id === id) update('draft', () => null)
+}
+
+/** Workouts of the watch that the person does not want. */
+export const skip = (starts: number[]) => {
+  if (starts.length) update('prefs', (p) => void (p.skipped = [...new Set([...(p.skipped ?? []), ...starts])]))
 }
 
 /** The sets an exercise asked for at some moment, with what was known then. */
@@ -145,7 +151,7 @@ export function fill(plan: PlanItem, at: number): SetLog[] {
   const last = lastSets(before, plan.ex)
   const later = last ? undefined : history(state.sessions, plan.ex)[0]?.sets
   if (later) return structuredClone(later)
-  const { kg, goal } = advise(plan, last, before.at(-1)?.back)
+  const { kg, goal } = advise(plan, last, backAfter(before))
   return goal.map((n) => ({ kg, n }))
 }
 
@@ -199,7 +205,14 @@ export const cleaned = (session: Session): Session => ({
 
 export function saveDraft() {
   if (!state.draft) return
-  keep(cleaned(state.draft.session))
+  const session = cleaned(state.draft.session)
+  // The watch had brought this workout without its exercises. Now it is one.
+  const bare = isNew(state.draft.key) ? state.sessions.find((s) => !s.items.length && s.watch && localDay(s.start) === localDay(session.start)) : undefined
+  if (bare && !onlyCardio(session)) {
+    update('sessions', (all) => all.filter((s) => s !== bare))
+    Object.assign(session, { start: bare.start, end: bare.end, watch: bare.watch })
+  }
+  keep(session)
   update('draft', () => null)
 }
 

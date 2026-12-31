@@ -139,6 +139,13 @@ select { appearance: none; padding-right: 44px; background: var(--s2) url("data:
 .lines [aria-current] b { font-weight: 660 }
 
 /* Today */
+.weeks header { display: flex; align-items: center; margin-bottom: 4px }
+.weeks h2 { flex: 1; min-width: 0; font-size: 16px; font-weight: 620 }
+.weeks .pill { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px 0 11px; margin-right: 2px }
+.weeks .pill .icon { width: 18px; height: 18px }
+.weeks .round { width: 40px; height: 44px }
+.weeks .round:last-child { margin-right: -8px }
+.weeks .round:disabled { opacity: 0.3 }
 .week { display: grid; grid-template-columns: repeat(7, 1fr) }
 .week li, .week button { display: grid; justify-items: center }
 .week li { gap: 6px }
@@ -179,7 +186,7 @@ input[type='date'] { appearance: none; -webkit-appearance: none; text-align: lef
 input[type='date']::-webkit-date-and-time-value { text-align: left }
 
 .deck { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 16px; scrollbar-width: none; margin: 0 -16px; padding: 0 16px }
-.card { position: relative; isolation: isolate; flex: 0 0 calc(100% - 34px); height: clamp(330px, 100dvh - var(--top) - var(--bottom) - 332px, 520px); overflow: hidden; scroll-snap-align: start; border-radius: 34px; background: radial-gradient(90% 60% at 50% 32%, #3a4a5b, #1c2630 62%, #151c24); box-shadow: inset 0 0 0 1px var(--line) }
+.card { position: relative; isolation: isolate; flex: 0 0 calc(100% - 34px); height: clamp(300px, 100dvh - var(--top) - var(--bottom) - 380px, 520px); overflow: hidden; scroll-snap-align: start; border-radius: 34px; background: radial-gradient(90% 60% at 50% 32%, #3a4a5b, #1c2630 62%, #151c24); box-shadow: inset 0 0 0 1px var(--line) }
 .deck[data-one] .card { flex-basis: 100% }
 .card:not([data-front]) { cursor: pointer }
 .ghost { position: absolute; z-index: -1; font-weight: 800; font-stretch: 125%; line-height: 0.72; letter-spacing: -0.04em; color: rgb(214 230 248 / 0.09) }

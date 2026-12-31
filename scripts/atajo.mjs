@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const NAME = 'Reloj a Blood'
-const LIMIT = 30
+const LIMIT = 200
 const actions = []
 const id = () => randomUUID().toUpperCase()
 
