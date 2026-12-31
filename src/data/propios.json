@@ -1,0 +1,19 @@
+[
+  {
+    "id": "outdoor-walk",
+    "name": "Outdoor walk",
+    "also": "andar pasear paseo calle parque",
+    "muscles": [
+      { "name": "Quads", "share": 0.6 },
+      { "name": "Glutes", "share": 0.6 },
+      { "name": "Hamstrings", "share": 0.6 },
+      { "name": "Calves", "share": 0.8 }
+    ],
+    "mistakes": [
+      { "id": "stride", "label": "Foot lands too far in front", "region": "feet" },
+      { "id": "slouch", "label": "Upper back slouches", "region": "back" }
+    ],
+    "frames": 33,
+    "fps": 30
+  }
+]

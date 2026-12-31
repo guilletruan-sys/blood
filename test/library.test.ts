@@ -1,8 +1,11 @@
 import { raw } from './setup'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { exercise, exercises, find, GEAR, loadsBack, MUSCLES, perHand } from '../src/catalog'
+import own from '../src/data/propios.json'
 import { planFor, swap, target } from '../src/plan'
+import { Asset, readClip } from '../src/player/asset'
+import { Skin } from '../src/player/skin'
 import { defaultDays } from '../src/routine'
 import { similar } from '../src/similar'
 import { backup, parseBackup } from '../src/store'
@@ -13,7 +16,7 @@ const ids = (text: string, only = '') => find(text, only).map((e) => e.id)
 
 describe('library', () => {
   it('has a Spanish text for everything', () => {
-    expect(exercises()).toHaveLength(684)
+    expect(exercises()).toHaveLength(raw.length + own.length)
     for (const e of exercises()) {
       expect(e.name, e.id).not.toBe('')
       for (const m of e.muscles) expect(MUSCLES[m.name], m.name).toBeTruthy()
@@ -30,6 +33,37 @@ describe('library', () => {
     expect(ids('mancuernas biceps')).toContain('alternating-hammer-curl')
     expect(ids('xyz')).toEqual([])
     expect(ids('', 'Calves').length).toBeGreaterThan(10)
+  })
+})
+
+describe('own exercises', () => {
+  const read = (path: string) => new Uint8Array(readFileSync(path)).buffer
+  it('have their animation and their pictures', () => {
+    for (const { id } of own) for (const sex of ['male', 'female']) {
+      expect(existsSync(`public/data/clips/${id}-${sex}.bin`)).toBe(true)
+      expect(existsSync(`public/minis/${sex}/${id}.webp`)).toBe(true)
+    }
+  })
+  it('walk outdoors with a foot on the ground, without a machine, also in the mistakes', () => {
+    for (const sex of ['male', 'female']) {
+      const clip = readClip(read(`public/data/clips/outdoor-walk-${sex}.bin`))
+      const { rig, pieces, rigid, prop, stationary } = clip.header
+      expect([pieces, rigid, prop, stationary]).toEqual([undefined, undefined, undefined, undefined])
+      const skin = new Skin(clip, new Asset(JSON.parse(readFileSync(`public/data/rigs/${rig}.json`, 'utf8')), read(`public/data/rigs/${rig}.bin`)))
+      for (const mode of ['good', 'stride', 'slouch']) for (let f = 0; f < skin.frames; f++) {
+        skin.pose(f, { [mode]: 1 })
+        let low = 9
+        for (let i = 1; i < skin.points.length; i += 3) low = Math.min(low, skin.points[i])
+        expect(Math.abs(low), `${sex} ${mode} ${f}`).toBeLessThan(0.02)
+      }
+    }
+  })
+  it('are found with the words people use, and stand in for the treadmill', () => {
+    for (const text of ['caminar', 'andar', 'pasear', 'aire libre', 'walk']) expect(ids(text), text).toContain('outdoor-walk')
+    expect(similar('incline-treadmill-walk').slice(0, 5).map((e) => e.id)).toContain('outdoor-walk')
+    expect(similar('outdoor-walk').slice(0, 8).map((e) => e.id)).toContain('incline-treadmill-walk')
+    expect(target(planFor('outdoor-walk'))).toBe('30–60 min')
+    expect(swap(items.find((i) => i.unit === 'min')!, 'outdoor-walk')).toMatchObject({ unit: 'min', sets: 1, min: 15, max: 20 })
   })
 })
 

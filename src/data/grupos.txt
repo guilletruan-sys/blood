@@ -682,3 +682,4 @@ swim-kick-drill|natacion|piscina
 backstroke-swim|natacion|piscina
 breaststroke-swim|natacion|piscina
 butterfly-swim|natacion|piscina
+outdoor-walk|cardio|nada

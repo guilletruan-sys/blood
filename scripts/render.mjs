@@ -1,11 +1,12 @@
 // Draws the thumbnail of every exercise and the muscle map, with the models in public/data.
-// It needs Google Chrome:  npm run imagenes
+// It needs Google Chrome:  npm run imagenes  (only some thumbnails:  npm run imagenes outdoor-walk)
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 
 const POSE = ['bodyweight-squat', 0]
-const catalog = JSON.parse(readFileSync('public/data/catalog.json', 'utf8'))
+const catalog = ['public/data/catalog.json', 'src/data/propios.json'].flatMap((path) => JSON.parse(readFileSync(path, 'utf8')))
+const only = process.argv.slice(2)
 const server = await createServer({ server: { port: 5199 }, logLevel: 'error' })
 await server.listen()
 const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--ignore-gpu-blocklist', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])] })
@@ -20,7 +21,8 @@ async function studio() {
   return page
 }
 
-const jobs = ['male', 'female'].flatMap((sex) => catalog.map((e) => ({ sex, e })))
+const jobs = ['male', 'female'].flatMap((sex) => catalog.filter((e) => !only.length || only.includes(e.id)).map((e) => ({ sex, e })))
+const total = jobs.length
 const failed = []
 async function thumbnails() {
   const page = await studio()
@@ -60,10 +62,10 @@ async function map() {
 }
 
 const start = Date.now()
-await Promise.all([map(), thumbnails(), thumbnails(), thumbnails(), thumbnails()])
+await Promise.all([only.length ? null : map(), thumbnails(), thumbnails(), thumbnails(), thumbnails()])
 await browser.close()
 await server.close()
-console.log(`${catalog.length * 2 - failed.length} miniaturas en ${Math.round((Date.now() - start) / 1000)} s`)
+console.log(`${total - failed.length} miniaturas en ${Math.round((Date.now() - start) / 1000)} s`)
 if (failed.length) {
   console.error(failed.join('\n'))
   process.exit(1)

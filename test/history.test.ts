@@ -1,6 +1,6 @@
 import './setup'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { lastSets, localDay, nextDay } from '../src/coach'
+import { amount, lasted, lastSets, localDay, nextDay, onlyCardio } from '../src/coach'
 import type { Session } from '../src/model'
 import { backup, isNew, openDraft, parseBackup, removeSession, saveDraft, startOn, state, unsaved, update } from '../src/store'
 
@@ -95,6 +95,21 @@ describe('a saved workout', () => {
     expect(openDraft('one')).toBe(false)
   })
   it('is not confused with a new one', () => expect([isNew('one'), isNew('nuevo/a/2027-01-11')]).toEqual([false, true]))
+})
+
+describe('a walk', () => {
+  const walk = (...minutes: number[]): Session => {
+    const start = at('2027-01-15T09:00')
+    return { id: 'walk', dayId: 'libre', dayName: 'Libre', color: 0, start, end: start + 60_000, items: [{ plan: { ex: 'outdoor-walk', sets: 1, min: 30, max: 60, unit: 'min', rest: 0, step: 0 }, sets: minutes.map((n) => ({ kg: 0, n })) }] }
+  }
+  it('lasts what was walked, not what it took to write it down', () => {
+    expect([onlyCardio(walk(50)), lasted(walk(50)), amount(walk(50)), amount(walk(20, 25))]).toEqual([true, 50, '50 min', '45 min'])
+  })
+  it('is one more exercise in a workout with weights', () => {
+    const [one] = state.sessions
+    const both = { ...one, items: [one.items[0], ...walk(20).items] }
+    expect([onlyCardio(both), lasted(both), amount(both)]).toEqual([false, 60, `${one.items[0].sets.length + 1} series`])
+  })
 })
 
 it('leaves drafts out of the backup', () => {

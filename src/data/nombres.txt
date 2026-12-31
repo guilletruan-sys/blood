@@ -682,3 +682,4 @@ swim-kick-drill|Natación: solo pies
 backstroke-swim|Natación a espalda
 breaststroke-swim|Natación a braza
 butterfly-swim|Natación a mariposa
+outdoor-walk|Caminar al aire libre

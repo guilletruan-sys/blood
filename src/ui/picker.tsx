@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'preact/hooks'
-import { exercise, find, loadsBack, muscle, MUSCLES } from '../catalog'
+import { exercise, find, loadsBack, muscle, MUSCLES, WALK } from '../catalog'
 import { byNeed } from '../coach'
 import { state } from '../store'
 import { Icon, Mini } from './kit'
@@ -46,7 +46,8 @@ export function Picker({ taken, onAdd }: { taken: string[]; onAdd: (ids: string[
   const { active, sessions, days, prefs } = state
   const known = useMemo(() => {
     const all = active ? [...sessions, active] : sessions
-    return byNeed([...new Set([...days, ...sessions].flatMap((from) => from.items.map((i) => ('plan' in i ? i.plan.ex : i.ex))))].filter(exercise), all, days, Date.now())
+    const used = [...days, ...sessions].flatMap((from) => from.items.map((i) => ('plan' in i ? i.plan.ex : i.ex)))
+    return [WALK, ...byNeed([...new Set(used)].filter((id) => id !== WALK && exercise(id)), all, days, Date.now())]
   }, [])
   const searching = Boolean(query.text.trim() || query.only)
   const list = searching ? find(query.text, query.only) : known.map((id) => exercise(id)!)
@@ -56,7 +57,7 @@ export function Picker({ taken, onAdd }: { taken: string[]; onAdd: (ids: string[
       <Finder query={query} onChange={(part) => setQuery({ ...query, ...part })} />
       <p class="hint" role="status">
         {!searching
-          ? 'Tus ejercicios. Primero, lo que menos has trabajado esta semana.'
+          ? 'Caminar y tus ejercicios, empezando por lo que menos has trabajado esta semana.'
           : list.length === 0
             ? 'No hay ejercicios con esa búsqueda. Prueba con el músculo o el material.'
             : list.length > LIMIT

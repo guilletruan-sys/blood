@@ -23,6 +23,8 @@ npm run logo     # vuelve a dibujar el logo y los iconos (necesita Google Chrome
 | `src/catalog.ts` | Búsqueda, textos en español y qué ejercicios exigen a la lumbar |
 | `src/similar.ts` | Qué ejercicios pueden sustituir a otro |
 | `src/data/*.txt` | Nombres y errores en español, y movimiento y material de cada ejercicio (`grupos.txt`). Se editan a mano |
+| `src/data/propios.json` | Ejercicios que no son de TalktoFit. Por ahora, caminar al aire libre |
+| `scripts/caminar.mjs` | Hace la animación de caminar al aire libre a partir de la de la cinta (`npm run caminar`) |
 | `src/store.ts` | Datos guardados en el navegador (`localStorage`) y copias de seguridad |
 | `src/sw.js` | Funcionamiento sin conexión |
 | `src/updates.ts` | Paso a una versión nueva: sola al abrir la app, o con un aviso si la estás usando |
@@ -33,7 +35,7 @@ npm run logo     # vuelve a dibujar el logo y los iconos (necesita Google Chrome
 | `scripts/logo.mjs` | El logo: una «b» que es una gota, con el agujero de un disco. Genera `public/logo.svg` y los iconos |
 | `public/minis/`, `public/cuerpo/` | Miniaturas y mapa muscular, dibujados con esos modelos por `scripts/render.mjs` |
 
-Si actualizas `public/data`, ejecuta `npm run imagenes` y cambia también el nombre de `MODELS` en `src/sw.js`.
+Si actualizas `public/data`, ejecuta `npm run caminar` y `npm run imagenes` y cambia también el nombre de `MODELS` en `src/sw.js`.
 
 ## Publicar
 
@@ -43,4 +45,4 @@ La app está en https://guilletruan-sys.github.io/blood/. Cada `git push` a `mai
 
 ## Licencias
 
-El reproductor, los ejercicios y los cuerpos son de [TalktoFit 3D Exercises](https://github.com/cihataykas/talktofit-3d-exercises), con licencia MIT. Las miniaturas y el mapa muscular salen de esos mismos modelos. Las máquinas son de [gym3d](https://github.com/devteamdrew/gym3d), también MIT. Los textos de las licencias están en `public/data/LICENSE.txt` y `public/data/equipment/gym3d-LICENSE.txt`, y tienen que publicarse con la app.
+El reproductor, los ejercicios y los cuerpos son de [TalktoFit 3D Exercises](https://github.com/cihataykas/talktofit-3d-exercises), con licencia MIT. Las miniaturas, el mapa muscular y la animación de caminar al aire libre salen de esos mismos modelos. Las máquinas son de [gym3d](https://github.com/devteamdrew/gym3d), también MIT. Los textos de las licencias están en `public/data/LICENSE.txt` y `public/data/equipment/gym3d-LICENSE.txt`, y tienen que publicarse con la app.

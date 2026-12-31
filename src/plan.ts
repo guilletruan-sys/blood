@@ -1,7 +1,7 @@
 import { exercise } from './catalog'
 import type { PlanItem, Unit } from './model'
 
-const CARDIO = /treadmill|-run$|^long-run|running|hiking|cycling|bike|steady-state|elliptical|arc-trainer|stair-climber|versaclimber|rowing|ski-erg|jump-rope|swim|shadow-boxing/
+const CARDIO = /treadmill|outdoor-walk|-run$|^long-run|running|hiking|cycling|bike|steady-state|elliptical|arc-trainer|stair-climber|versaclimber|rowing|ski-erg|jump-rope|swim|shadow-boxing/
 const TIMED = /plank|hold|dead-hang|towel-hang|wall-sit|stretch|balance|carry|bear-crawl|battle-ropes|mountain-climber|90-90|test/
 const FREE = /bodyweight|push-up|suspension|band|bird-dog|dead-bug$|crunches|sit-up$|plank|bridge$|frog|hydrant|clamshell|nordic|pogo|jump|hop|bound|burpee|knee-raise|leg-raise$|inverted-row|circles|drill|cat-camel|stretch|rotation$|superman|walks|v-up|toes-to-bar|muscle-up/
 const SIDES = /single-arm|single-leg|unilateral|bulgarian|split-squat|side-plank|pallof|bird-dog|dead-bug|suitcase|copenhagen|chop|side-bend|kickback$|pistol/
@@ -16,7 +16,7 @@ export function unitOf(id: string): Unit {
 export function planFor(id: string): PlanItem {
   const unit = unitOf(id)
   const side = SIDES.test(id) || undefined
-  if (unit === 'min') return { ex: id, sets: 1, min: 15, max: 20, unit, rest: 0, step: 0 }
+  if (unit === 'min') return { ex: id, sets: 1, ...(id === 'outdoor-walk' ? { min: 30, max: 60 } : { min: 15, max: 20 }), unit, rest: 0, step: 0 }
   if (unit === 'seg') return { ex: id, sets: 2, min: 20, max: 40, unit, rest: 45, step: 0, side }
   const small = SMALL.test(id)
   const step = FREE.test(id) ? 0 : /dumbbell|kettlebell/.test(id) ? (small ? 1 : 2) : /leg-press|hip-thrust|calf-press|hack|squat/.test(id) ? 5 : 2.5

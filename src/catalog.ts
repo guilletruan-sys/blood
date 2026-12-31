@@ -1,12 +1,13 @@
 import errors from './data/errores.txt?raw'
 import groups from './data/grupos.txt?raw'
 import names from './data/nombres.txt?raw'
+import own from './data/propios.json'
 
 export interface Exercise {
   id: string
   /** Spanish name. */
   name: string
-  /** English name, for the search. */
+  /** English name and other words, for the search. */
   en: string
   muscles: { name: string; share: number }[]
   mistakes: { id: string; region: string; label: string }[]
@@ -16,7 +17,7 @@ export interface Exercise {
   gear: string
 }
 
-type Raw = Omit<Exercise, 'en' | 'kind' | 'gear'>
+type Raw = Omit<Exercise, 'en' | 'kind' | 'gear'> & { also?: string }
 
 export const DATA = `${import.meta.env.BASE_URL}data`
 
@@ -76,11 +77,15 @@ export const muscle = (name: string) => MUSCLES[name] ?? name
 let all: Exercise[] = []
 let byId = new Map<string, Exercise>()
 
+/** The walk outdoors needs no gym, so it is offered apart from the routine. */
+export const WALK = 'outdoor-walk'
+
 export function setCatalog(raw: Raw[]) {
-  all = raw.map((e) => ({
+  // Those of TalktoFit, and the ones made for this app.
+  all = [...raw, ...(own as Raw[])].map((e) => ({
     id: e.id,
     name: NAMES.get(e.id) ?? e.name,
-    en: e.name,
+    en: [e.name, e.also].filter(Boolean).join(' '),
     muscles: e.muscles,
     kind: GROUPS.get(e.id)?.kind ?? '',
     gear: GROUPS.get(e.id)?.gear ?? 'nada',

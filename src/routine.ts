@@ -11,7 +11,7 @@ const item = (
 ): PlanItem => ({ ex, sets, min, max, rest, step, alts, unit: 'reps', ...more })
 
 const walk = (min = 15, max = 20) =>
-  item('incline-treadmill-walk', 1, [min, max], 0, 0, ['elliptical', 'upright-stationary-bike', 'stair-climber'], {
+  item('incline-treadmill-walk', 1, [min, max], 0, 0, ['outdoor-walk', 'elliptical', 'upright-stationary-bike', 'stair-climber'], {
     unit: 'min',
     note: 'A un ritmo en el que puedas hablar. No te cuelgues de los agarres.',
   })

@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks'
 import { muscle, nameOf } from '../catalog'
-import { change, covered, curve, DAY, effort, MAIN, muscleSets, num, plannedSets, records, strength } from '../coach'
+import { change, covered, curve, DAY, effort, lasted, MAIN, muscleSets, num, onlyCardio, plannedSets, records, strength } from '../coach'
 import { back, go } from '../router'
 import { removeSession, useStore } from '../store'
 import { Bars, LineChart } from './charts'
@@ -138,14 +138,16 @@ export function SessionPage({ id }: { id: string }) {
         </button>
       </header>
       <p class="hint">
-        {longDate(s.start)}, {Math.max(1, Math.round((s.end - s.start) / 60_000))} min
+        {longDate(s.start)}, {lasted(s)} min
         {s.back !== undefined && `, espalda ${['bien', 'cargada', 'con dolor'][s.back]}`}
       </p>
       {s.note && <p class="cue">{s.note}</p>}
-      <section class="box work">
-        <h2>Lo que has trabajado</h2>
-        <BodyMap levels={effort({ sessions: [s] })} label="Músculos trabajados" />
-      </section>
+      {!onlyCardio(s) && (
+        <section class="box work">
+          <h2>Lo que has trabajado</h2>
+          <BodyMap levels={effort({ sessions: [s] })} label="Músculos trabajados" />
+        </section>
+      )}
       <ul class="rows">
         {s.items.map((i, n) => (
           <li key={n}>

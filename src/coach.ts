@@ -40,6 +40,19 @@ export function weekDone(days: Day[], sessions: Session[], now: number) {
   return ids.size > 0 && sessions.filter((s) => s.start >= monday(now) && ids.has(s.dayId)).length >= ids.size
 }
 
+/** A walk, or other cardio alone. It is told in minutes, and does not stand for the workout of the day. */
+export const onlyCardio = ({ items }: Session) => items.length > 0 && items.every((i) => i.plan.unit === 'min')
+
+/** Minutes of a workout. Cardio alone is often written down afterwards, so there the clock says nothing. */
+export const lasted = (s: Session) =>
+  Math.max(1, onlyCardio(s) ? s.items.flatMap((i) => i.sets).reduce((sum, { n }) => sum + n, 0) : Math.round((s.end - s.start) / 60_000))
+
+/** What was done, in short: 24 series, or 50 min. */
+export function amount(s: Session) {
+  const sets = s.items.reduce((sum, i) => sum + i.sets.length, 0)
+  return onlyCardio(s) ? `${lasted(s)} min` : `${sets} ${sets === 1 ? 'serie' : 'series'}`
+}
+
 /** Sets of an exercise in every session that has it, oldest first. */
 export const history = (sessions: Session[], ex: string) =>
   sessions.flatMap((s) => {
@@ -79,7 +92,7 @@ export function advise(plan: PlanItem, last: SetLog[] | null, back?: Back): Advi
 
   if (plan.unit !== 'reps' || !plan.step || !kg) {
     if (!full) return { kg, goal: more, tone: 'same', text: 'Intenta mejorar un poco lo de la última vez.' }
-    const text = plan.unit === 'min' ? 'Ya llegas al máximo: sube un punto la inclinación.' : 'Ya llegas al máximo: añade peso o cambia a una variante más difícil.'
+    const text = plan.ex === 'outdoor-walk' ? 'Ya llegas al máximo: busca un recorrido con cuestas.' : plan.unit === 'min' ? 'Ya llegas al máximo: sube un punto la inclinación.' : 'Ya llegas al máximo: añade peso o cambia a una variante más difícil.'
     return { kg, goal: goals(() => plan.max), tone: 'up', text }
   }
   if (full) {

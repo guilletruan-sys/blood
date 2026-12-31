@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks'
-import { DAY, localDay, monday } from '../coach'
+import { amount, DAY, localDay, monday } from '../coach'
 import type { Session } from '../model'
 import { FREE } from '../routine'
 import { back, go } from '../router'
@@ -20,7 +20,7 @@ export function SessionRows({ sessions }: { sessions: Session[] }) {
             <i class="badge">{letterOf(s.dayName)}</i>
             <b>{s.dayName}</b>
             <span>
-              {longDate(s.start)}, {s.items.reduce((n, i) => n + i.sets.length, 0)} series
+              {longDate(s.start)}, {amount(s)}
             </span>
             <Icon name="next" />
           </button>

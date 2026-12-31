@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { nameOf } from '../catalog'
-import { core, covered, DAY, effort, estimate, localDay, monday, nextDay, num, weekDone } from '../coach'
+import { core, covered, DAY, effort, estimate, localDay, monday, nextDay, num, onlyCardio, weekDone } from '../coach'
 import type { Day } from '../model'
 import { canSave, saveOffline, wanted } from '../offline'
 import { target } from '../plan'
@@ -28,7 +28,7 @@ export function Home() {
   const deck = [...core(days), ...days.filter((d) => d.extra), FREE]
   const front = deck.find((d) => d.id === chosen) ?? next ?? FREE
   const day: Day = active ? { ...front, name: active.dayName, items: active.items.map((i) => i.plan) } : front
-  const trained = sessions.some((s) => localDay(s.start) === localDay(now))
+  const trained = sessions.some((s) => localDay(s.start) === localDay(now) && !onlyCardio(s))
   const weights = body.filter((e) => e.kg !== undefined)
   const weight = weights.at(-1)
   const shown = active ? deck.filter((d) => d.id === active.dayId) : deck

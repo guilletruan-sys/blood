@@ -12,7 +12,8 @@
     "preview": "vite preview --host",
     "test": "vitest run",
     "imagenes": "node scripts/render.mjs",
-    "logo": "node scripts/logo.mjs"
+    "logo": "node scripts/logo.mjs",
+    "caminar": "node scripts/caminar.mjs"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^6.0.2",

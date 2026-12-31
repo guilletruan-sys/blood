@@ -65,8 +65,9 @@ export function similar(id: string, chosen: string[] = [], careBack = true): Exe
   const far = (e: Exercise) => {
     const other = planFor(e.id)
     let sum = names.reduce((n, m) => n + (share(e, m) - share(base, m)) ** 2, 0)
-    if (UNLOADED.has(e.gear) !== UNLOADED.has(base.gear)) sum += UNLOADED.has(e.gear) ? 1.1 : 0.25
-    if (GUIDED.has(base.gear) && !GUIDED.has(e.gear)) sum += 0.2
+    // For cardio it does not matter whether there is a machine.
+    if (plan.unit !== 'min' && UNLOADED.has(e.gear) !== UNLOADED.has(base.gear)) sum += UNLOADED.has(e.gear) ? 1.1 : 0.25
+    if (plan.unit !== 'min' && GUIDED.has(base.gear) && !GUIDED.has(e.gear)) sum += 0.2
     if (other.unit !== plan.unit) sum += 0.5
     if (Boolean(other.side) !== Boolean(plan.side)) sum += 0.15
     if (ODD.test(e.id) && !ODD.test(id)) sum += 0.4

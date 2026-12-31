@@ -1,6 +1,6 @@
 import { useRef, useState } from 'preact/hooks'
 import { nameOf, perHand } from '../catalog'
-import { localDay, num } from '../coach'
+import { amount, localDay, num, onlyCardio } from '../coach'
 import type { Back, Draft, Session, SessionItem, SetLog } from '../model'
 import { swap, target } from '../plan'
 import { back, go, goInstead } from '../router'
@@ -104,10 +104,12 @@ function Editor({ draft: { key, session } }: { draft: Draft }) {
             }}
           />
         </label>
-        <label class="field">
-          <span>Minutos</span>
-          <Amount value={minutes} onChange={(n) => time(localDay(session.start), Math.min(600, Math.max(1, Math.round(n))))} />
-        </label>
+        {!onlyCardio(session) && (
+          <label class="field">
+            <span>Minutos</span>
+            <Amount value={minutes} onChange={(n) => time(localDay(session.start), Math.min(600, Math.max(1, Math.round(n))))} />
+          </label>
+        )}
       </div>
       <ol class="blocks">
         {session.items.map((item, at) => (
@@ -135,7 +137,7 @@ function Editor({ draft: { key, session } }: { draft: Draft }) {
       </label>
       <div class="foot">
         <button class="big light" disabled={!sets} onClick={save}>
-          {sets ? `Guardar ${sets} ${sets === 1 ? 'serie' : 'series'}` : 'Añade alguna serie para guardar'}
+          {sets ? `Guardar ${amount(cleaned(session))}` : 'Añade alguna serie para guardar'}
         </button>
       </div>
 

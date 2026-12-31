@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { exercise, nameOf, perHand } from '../catalog'
-import { effort, lastSets, records } from '../coach'
+import { effort, lasted, lastSets, onlyCardio, records } from '../coach'
 import type { Active, Back, PlanItem, SetLog } from '../model'
 import { swap, target } from '../plan'
 import { asked, go } from '../router'
@@ -473,11 +473,11 @@ function End({ active, left, onClose }: { active: Active; left: number; onClose:
         </>
       ) : (
         <>
-          <BodyMap levels={effort({ sessions: [session] })} label="Músculos trabajados" />
+          {!onlyCardio(session) && <BodyMap levels={effort({ sessions: [session] })} label="Músculos trabajados" />}
           <dl class="stats">
             <div>
               <dt>Duración</dt>
-              <dd>{Math.max(1, Math.round((session.end - session.start) / 60_000))} min</dd>
+              <dd>{lasted(session)} min</dd>
             </div>
             <div>
               <dt>Series</dt>
