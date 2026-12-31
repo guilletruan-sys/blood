@@ -1,4 +1,5 @@
 import './setup'
+import { readFileSync } from 'node:fs'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { amount, backAfter, onlyCardio } from '../src/coach'
 import type { Session } from '../src/model'
@@ -19,6 +20,10 @@ beforeEach(() => {
   vi.useFakeTimers()
   vi.setSystemTime(at('2027-01-20T10:00:00+01:00'))
   update('sessions', () => [])
+})
+
+it('has the signed shortcut to download', () => {
+  expect(readFileSync('public/Reloj a Blood.shortcut').subarray(0, 4).toString()).toBe('AEA1')
 })
 
 describe('the text of the shortcut', () => {
