@@ -13,7 +13,8 @@
     "test": "vitest run",
     "imagenes": "node scripts/render.mjs",
     "logo": "node scripts/logo.mjs",
-    "caminar": "node scripts/caminar.mjs"
+    "caminar": "node scripts/caminar.mjs",
+    "atajo": "node scripts/atajo.mjs"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^6.0.2",

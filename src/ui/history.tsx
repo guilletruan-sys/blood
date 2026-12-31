@@ -5,6 +5,7 @@ import { FREE } from '../routine'
 import { back, go } from '../router'
 import { state, unsaved, useStore } from '../store'
 import { Icon, letterOf, longDate, Sheet } from './kit'
+import { WatchButton } from './watch'
 
 const WEEK = ['L', 'M', 'X', 'J', 'V', 'S', 'D']
 
@@ -158,10 +159,11 @@ export function History() {
         </ol>
       </section>
       <p class="hint">{own.length ? `${plural(own.length, 'entreno')} este mes. ` : 'Sin entrenos este mes. '}Toca un día vacío para añadir uno que no apuntaste.</p>
-      {own.length > 0 && <SessionRows sessions={own} />}
       <button class="big quiet" onClick={() => ask(localDay(now.getTime() - DAY))}>
         <Icon name="plus" /> Añadir el de ayer
       </button>
+      <WatchButton />
+      {own.length > 0 && <SessionRows sessions={own} />}
       {sheet}
     </main>
   )

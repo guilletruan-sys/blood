@@ -7,6 +7,7 @@ import { Bars, LineChart } from './charts'
 import { SessionRows } from './history'
 import { BodyMap, Icon, longDate, Mini, setsText } from './kit'
 import { Weigh } from './home'
+import { measured } from '../watch'
 
 const signed = (n: number, unit: string) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${num(Math.abs(n))} ${unit}`
 
@@ -126,6 +127,7 @@ export function SessionPage({ id }: { id: string }) {
     )
   }
   const best = new Set(records(sessions.slice(0, at), s).map((r) => r.ex))
+  const { kcal, km } = measured(s)
   return (
     <main class="page">
       <header class="top">
@@ -142,6 +144,26 @@ export function SessionPage({ id }: { id: string }) {
         {s.back !== undefined && `, espalda ${['bien', 'cargada', 'con dolor'][s.back]}`}
       </p>
       {s.note && <p class="cue">{s.note}</p>}
+      {(kcal > 0 || km > 0) && (
+        <dl class="stats" aria-label="Medido por el Apple Watch">
+          <div>
+            <dt>Tiempo</dt>
+            <dd>{lasted(s)} min</dd>
+          </div>
+          {kcal > 0 && (
+            <div>
+              <dt>Calorías</dt>
+              <dd>{num(kcal, 0)}</dd>
+            </div>
+          )}
+          {km > 0 && (
+            <div>
+              <dt>Distancia</dt>
+              <dd>{num(km)} km</dd>
+            </div>
+          )}
+        </dl>
+      )}
       {!onlyCardio(s) && (
         <section class="box work">
           <h2>Lo que has trabajado</h2>

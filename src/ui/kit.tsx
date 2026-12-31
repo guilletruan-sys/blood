@@ -31,6 +31,7 @@ const PATHS = {
   body: 'M12 7.5a2.2 2.2 0 100-4.4 2.2 2.2 0 000 4.4zM5 10l7-.5 7 .5M12 9.5V14M12 14l-3 7M12 14l3 7',
   chart: 'M4 19h16M5 15l5-5 4 3 5-7',
   plan: 'M5 4h14v16H5zM9 9h6M9 13h6',
+  watch: 'M7 7.5h10v9H7zM9 7.5L9.8 3h4.4l.8 4.5M9 16.5l.8 4.5h4.4l.8-4.5M12 10v2.5h2',
 } as const
 
 export function Icon({ name }: { name: keyof typeof PATHS }) {

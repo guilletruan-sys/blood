@@ -13,6 +13,7 @@ import { Unsaved, useDates, Week } from './history'
 import { ago, BodyMap, clock, Icon, letterOf, longDate, Mini, parse, Sheet, useNow } from './kit'
 import { Stage } from './stage'
 import { SwapSheet } from './swap'
+import { WatchButton } from './watch'
 
 export function Home() {
   const { days, sessions, active, prefs, body } = useStore()
@@ -104,6 +105,7 @@ export function Home() {
         <b>{weight ? <>{num(weight.kg!)} <small>kg</small></> : 'Apuntar'}</b>
         {weights.length > 1 ? <Spark values={weights.slice(-10).map((e) => e.kg!)} /> : <Icon name="plus" />}
       </button>
+      {prefs.watch && !active && <WatchButton tile />}
       <Offline />
 
       {swapping && (

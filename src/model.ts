@@ -41,6 +41,14 @@ export interface SessionItem {
 /** 0 fine, 1 loaded, 2 pain. */
 export type Back = 0 | 1 | 2
 
+/** What the Apple Watch measured. */
+export interface WatchLog {
+  start: number
+  end: number
+  kcal?: number
+  km?: number
+}
+
 export interface Session {
   id: string
   dayId: string
@@ -51,6 +59,7 @@ export interface Session {
   items: SessionItem[]
   back?: Back
   note?: string
+  watch?: WatchLog[]
 }
 
 export interface Rest {
@@ -85,6 +94,8 @@ export interface Prefs {
   saved: string
   /** The extra day was put in the routine once. It does not come back when it is deleted. */
   extra: boolean
+  /** Start of the newest workout seen of the watch. Older ones are not offered as new again. */
+  watch?: number
 }
 
 export interface State {

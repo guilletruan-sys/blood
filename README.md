@@ -25,6 +25,8 @@ npm run logo     # vuelve a dibujar el logo y los iconos (necesita Google Chrome
 | `src/data/*.txt` | Nombres y errores en español, y movimiento y material de cada ejercicio (`grupos.txt`). Se editan a mano |
 | `src/data/propios.json` | Ejercicios que no son de TalktoFit. Por ahora, caminar al aire libre |
 | `scripts/caminar.mjs` | Hace la animación de caminar al aire libre a partir de la de la cinta (`npm run caminar`) |
+| `src/watch.ts` | Lee los entrenos del Apple Watch que copia el atajo y los reparte en el historial |
+| `scripts/atajo.mjs` | Hace el atajo del iPhone, `public/Reloj a Blood.shortcut` (`npm run atajo`, necesita un Mac) |
 | `src/store.ts` | Datos guardados en el navegador (`localStorage`) y copias de seguridad |
 | `src/sw.js` | Funcionamiento sin conexión |
 | `src/updates.ts` | Paso a una versión nueva: sola al abrir la app, o con un aviso si la estás usando |
@@ -42,6 +44,26 @@ Si actualizas `public/data`, ejecuta `npm run caminar` y `npm run imagenes` y ca
 La app está en https://guilletruan-sys.github.io/blood/. Cada `git push` a `main` pasa las pruebas y la vuelve a publicar en GitHub Pages (`.github/workflows/publicar.yml`).
 
 `dist/` es una web estática, así que también sirve cualquier otro hosting con HTTPS. Los datos de entrenamiento no salen del móvil.
+
+## Apple Watch
+
+Una web no puede leer la app Salud. Un atajo del iPhone copia los últimos entrenos del reloj como texto, y Blood los lee al pegarlos. Los datos no salen del teléfono.
+
+Se instala una vez, desde el iPhone (hace falta iOS 26 o posterior):
+
+1. Instala [Actions](https://apps.apple.com/app/id1586435171), gratuita. La app Atajos no sabe leer entrenos, y Actions sí.
+2. Abre [este enlace](https://guilletruan-sys.github.io/blood/Reloj%20a%20Blood.shortcut) en Safari, descarga el atajo, ábrelo y toca «Añadir atajo».
+3. Ejecútalo y acepta los permisos de Salud y del portapapeles.
+
+Después de entrenar, con el iPhone desbloqueado: ejecuta «Reloj a Blood», abre Blood y toca «Traer del reloj» en el historial.
+
+Para montarlo a mano, estas son las acciones:
+
+1. **Find Workout** (de Actions), con un límite de 30.
+2. **Repetir con cada**, sobre el resultado. Dentro, una acción **Texto** con cinco datos de «Elemento repetido» separados por `;`: inicio, fin, tipo, calorías activas y distancia. El inicio y el fin, con formato de fecha personalizado `yyyy-MM-dd'T'HH:mm:ssXXXXX`.
+3. **Combinar texto**, con «Resultados de repetición» y líneas nuevas.
+4. **Texto**: una primera línea que diga `blood-reloj`, y debajo el texto combinado.
+5. **Copiar al portapapeles**.
 
 ## Licencias
 
